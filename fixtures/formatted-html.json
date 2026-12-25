@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 1,
+      "rootClass": null,
+      "type": null,
+      "nodes": [
+        {
+          "tag": "div",
+          "class": "rich",
+          "html": "<p>First <strong>bold</strong> and <em>italic</em>.</p><ul><li>one</li><li>two</li></ul>"
+        },
+        {
+          "tag": "div",
+          "class": "wins",
+          "html": "<b>html wins</b>",
+          "text": "text is ignored",
+          "children": [
+            {
+              "tag": "span",
+              "text": "children are ignored"
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "class": "empty-html",
+          "html": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 4,
+      "rootClass": "widget-header-text",
+      "type": "section",
+      "nodes": [
+        {
+          "tag": "h2",
+          "text": "first widget"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "widgetId": 70,
+      "rootClass": "widget-text",
+      "type": "section",
+      "nodes": []
+    },
+    {
+      "id": 3,
+      "widgetId": 45,
+      "rootClass": null,
+      "type": null,
+      "nodes": [
+        {
+          "tag": "p",
+          "text": "third A"
+        },
+        {
+          "tag": "p",
+          "text": "third B"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "widgetId": 31,
+      "rootClass": "widget-faq",
+      "type": "faq",
+      "nodes": [
+        {
+          "tag": "h3",
+          "text": "fourth"
+        }
+      ]
+    }
+  ]
+}

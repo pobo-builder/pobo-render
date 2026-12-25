@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 328,
+      "rootClass": "rc-product-grid",
+      "type": null,
+      "nodes": [
+        {
+          "tag": "div",
+          "class": "rc-product-grid",
+          "children": [
+            {
+              "tag": "product",
+              "products": [
+                {
+                  "id": 201,
+                  "code": "PLATE",
+                  "name": "Dinner plate",
+                  "url": "https://example.com/product/plate",
+                  "image": "https://image.pobo.space/demo/plate.webp",
+                  "price": "$18.00",
+                  "availability": "In stock",
+                  "inStock": true,
+                  "hasVariants": false,
+                  "cartHref": "https://example.com/cart/add/plate",
+                  "cartLabel": "Add to cart"
+                },
+                {
+                  "id": 202,
+                  "code": "BOWL",
+                  "name": "Breakfast bowl",
+                  "url": "https://example.com/product/bowl",
+                  "image": "https://image.pobo.space/demo/bowl.webp",
+                  "price": "$16.00",
+                  "availability": "In stock",
+                  "inStock": true,
+                  "hasVariants": false,
+                  "cartHref": "https://example.com/cart/add/bowl",
+                  "cartLabel": "Add to cart"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

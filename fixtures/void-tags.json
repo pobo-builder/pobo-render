@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 1,
+      "rootClass": null,
+      "type": null,
+      "nodes": [
+        {
+          "tag": "div",
+          "children": [
+            {
+              "tag": "img",
+              "class": "pic",
+              "attrs": {
+                "src": "https://image.pobo.space/demo/a.webp",
+                "alt": "Description",
+                "loading": "lazy",
+                "width": "640",
+                "height": "480"
+              }
+            },
+            {
+              "tag": "br"
+            },
+            {
+              "tag": "hr",
+              "class": "line"
+            },
+            {
+              "tag": "wbr"
+            },
+            {
+              "tag": "picture",
+              "children": [
+                {
+                  "tag": "source",
+                  "attrs": {
+                    "srcset": "https://image.pobo.space/demo/a.avif",
+                    "type": "image/avif"
+                  }
+                },
+                {
+                  "tag": "img",
+                  "attrs": {
+                    "src": "https://image.pobo.space/demo/a.webp",
+                    "alt": "",
+                    "loading": "lazy"
+                  }
+                }
+              ]
+            },
+            {
+              "tag": "img",
+              "attrs": {
+                "src": "https://image.pobo.space/demo/b.webp",
+                "alt": "",
+                "loading": "lazy"
+              },
+              "text": "text of a void tag is ignored"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

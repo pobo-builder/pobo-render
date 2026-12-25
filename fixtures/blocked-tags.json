@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 1,
+      "rootClass": null,
+      "type": null,
+      "nodes": [
+        {
+          "tag": "script",
+          "text": "alert(1)"
+        },
+        {
+          "tag": "div",
+          "class": "keep",
+          "children": [
+            {
+              "tag": "style",
+              "text": "body{display:none}"
+            },
+            {
+              "tag": "span",
+              "text": "stays"
+            },
+            {
+              "tag": "iframe",
+              "attrs": {
+                "src": "https://example.com"
+              }
+            },
+            {
+              "tag": "object",
+              "attrs": {
+                "data": "x.swf"
+              }
+            },
+            {
+              "tag": "embed",
+              "attrs": {
+                "src": "x.swf"
+              }
+            },
+            {
+              "tag": "div onclick",
+              "text": "broken tag"
+            },
+            {
+              "tag": "1div",
+              "text": "starts with a digit"
+            },
+            {
+              "tag": "DIV",
+              "text": "upper case"
+            },
+            {
+              "tag": "",
+              "text": "empty tag"
+            },
+            {
+              "tag": "em",
+              "text": "stays too"
+            }
+          ]
+        },
+        {
+          "tag": "script",
+          "children": [
+            {
+              "tag": "span",
+              "text": "nor do children of a blocked tag"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

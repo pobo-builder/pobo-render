@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "lang": "de",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 329,
+      "rootClass": "rc-product-left",
+      "type": null,
+      "nodes": [
+        {
+          "tag": "div",
+          "class": "rc-product-left",
+          "children": [
+            {
+              "tag": "div",
+              "class": "rc-product-left__card",
+              "children": [
+                {
+                  "tag": "product",
+                  "products": [
+                    {
+                      "id": 301,
+                      "code": "VASE",
+                      "name": "Hand-thrown vase",
+                      "url": "https://example.com/product/vase",
+                      "image": "https://image.pobo.space/demo/vase.webp",
+                      "price": "$59.00",
+                      "availability": "In stock",
+                      "inStock": true,
+                      "hasVariants": false,
+                      "cartHref": "https://example.com/cart/add/vase",
+                      "cartLabel": "Add to cart"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "class": "rc-product-left__text",
+              "html": "<p>Each vase is thrown by hand, so no two are alike.</p>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

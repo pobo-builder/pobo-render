@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 3,
+      "rootClass": "widget-image-left",
+      "type": "section",
+      "nodes": [
+        {
+          "tag": "div",
+          "class": "widget-image-left",
+          "children": [
+            {
+              "tag": "div",
+              "class": "widget-image-left__image",
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "https://image.pobo.space/demo/mug-big.webp",
+                    "class": "pb-gallery-trigger"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "https://image.pobo.space/demo/mug.webp",
+                        "alt": "Mug on a table",
+                        "loading": "lazy"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "class": "widget-image-left__content",
+              "children": [
+                {
+                  "tag": "h2",
+                  "class": "widget-image-left__title",
+                  "text": "Morning coffee tastes better"
+                },
+                {
+                  "tag": "div",
+                  "class": "widget-image-left__text",
+                  "html": "<p>Thick walls keep it warm for longer.</p>"
+                },
+                {
+                  "tag": "a",
+                  "class": "widget-image-left__button",
+                  "attrs": {
+                    "href": "https://example.com/mugs"
+                  },
+                  "text": "More mugs"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

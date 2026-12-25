@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 1,
+      "rootClass": null,
+      "type": null,
+      "nodes": [
+        {
+          "tag": "section",
+          "class": "l1",
+          "children": [
+            {
+              "tag": "div",
+              "class": "l2",
+              "children": [
+                {
+                  "tag": "div",
+                  "class": "l3",
+                  "children": [
+                    {
+                      "tag": "div",
+                      "class": "l4",
+                      "children": [
+                        {
+                          "tag": "div",
+                          "class": "l5",
+                          "children": [
+                            {
+                              "tag": "span",
+                              "class": "l6",
+                              "text": "deep"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "ul",
+          "class": "list",
+          "children": [
+            {
+              "tag": "li",
+              "text": "first"
+            },
+            {
+              "tag": "li",
+              "children": [
+                {
+                  "tag": "strong",
+                  "text": "second"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "ol",
+          "children": [
+            {
+              "tag": "li",
+              "text": "1."
+            }
+          ]
+        },
+        {
+          "tag": "table",
+          "class": "params",
+          "children": [
+            {
+              "tag": "thead",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "th",
+                      "attrs": {
+                        "colspan": "2"
+                      },
+                      "text": "Parameters"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "tbody",
+              "children": [
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "text": "Volume"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "350 ml"
+                    }
+                  ]
+                },
+                {
+                  "tag": "tr",
+                  "children": [
+                    {
+                      "tag": "td",
+                      "attrs": {
+                        "rowspan": "1"
+                      },
+                      "text": "Material"
+                    },
+                    {
+                      "tag": "td",
+                      "text": "ceramics"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -18,9 +18,11 @@
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",
+    "@nuxt/schema": "^4.7.1",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.2.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.4.6",
     "happy-dom": "^21.0.0",
     "react": "^19.3.0",

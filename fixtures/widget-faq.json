@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 31,
+      "rootClass": "widget-faq",
+      "type": "faq",
+      "nodes": [
+        {
+          "tag": "div",
+          "class": "widget-faq",
+          "children": [
+            {
+              "tag": "div",
+              "class": "widget-faq__item",
+              "children": [
+                {
+                  "tag": "h3",
+                  "class": "widget-faq__question",
+                  "text": "Is the mug dishwasher safe?"
+                },
+                {
+                  "tag": "div",
+                  "class": "widget-faq__answer",
+                  "html": "<p>Yes, the glaze survives <strong>the dishwasher and the microwave</strong>.</p>"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "class": "widget-faq__item",
+              "children": [
+                {
+                  "tag": "h3",
+                  "class": "widget-faq__question",
+                  "text": "What is its volume?"
+                },
+                {
+                  "tag": "div",
+                  "class": "widget-faq__answer",
+                  "html": "<p>350 ml.</p>"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

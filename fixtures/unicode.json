@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "lang": "de",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 1,
+      "rootClass": null,
+      "type": null,
+      "nodes": [
+        {
+          "tag": "p",
+          "text": "Deutsch: Größe, Straße, Übermäßig."
+        },
+        {
+          "tag": "p",
+          "text": "Polski: Zażółć gęślą jaźń. Magyar: Árvíztűrő tükörfúrógép. Français: Ça coûte très cher."
+        },
+        {
+          "tag": "p",
+          "text": "Symbols: € 1,299 · 50 % · “quotes” ✓ ☕"
+        },
+        {
+          "tag": "div",
+          "html": "<p>non-breaking&nbsp;space</p>"
+        }
+      ]
+    }
+  ]
+}

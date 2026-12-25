@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 1,
+      "rootClass": null,
+      "type": null,
+      "nodes": [
+        {
+          "tag": "pobo-hotspot",
+          "class": "x",
+          "attrs": {
+            "data-x": "1"
+          },
+          "children": [
+            {
+              "tag": "my-element-2",
+              "text": "custom element"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

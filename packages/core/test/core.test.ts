@@ -1,33 +1,59 @@
 import { describe, expect, it } from 'vitest'
 import {
+  GENERIC_CSS_URL,
   PoboUnsupportedVersionError,
+  SUPPORTED_VERSIONS,
+  VOID_TAGS,
   assertSupportedVersion,
   getStylesheets,
   isRenderableTag,
+  isSupportedVersion,
   isVoidTag,
   nodeAttributes
 } from '../src'
 
 describe('version', () => {
-  it('accepts version 1 and refuses an unknown one', () => {
+  it('supports version 1', () => {
+    expect(SUPPORTED_VERSIONS).toEqual([1])
+    expect(isSupportedVersion(1)).toBe(true)
+    expect(isSupportedVersion(0)).toBe(false)
     expect(() => assertSupportedVersion(1)).not.toThrow()
+  })
+
+  it('refuses an unknown version with a descriptive error', () => {
     expect(() => assertSupportedVersion(99)).toThrow(PoboUnsupportedVersionError)
+
+    try {
+      assertSupportedVersion(99)
+    } catch (error) {
+      expect(error).toBeInstanceOf(Error)
+      expect((error as PoboUnsupportedVersionError).name).toBe('PoboUnsupportedVersionError')
+      expect((error as PoboUnsupportedVersionError).version).toBe(99)
+      expect((error as PoboUnsupportedVersionError).message).toBe('Unsupported Pobo content version 99, supported: 1')
+    }
   })
 })
 
-describe('nodes', () => {
-  it('prints ordinary tags and refuses active or malformed ones', () => {
-    expect(isRenderableTag('div')).toBe(true)
-    expect(isRenderableTag('custom-element')).toBe(true)
-    expect(isRenderableTag('script')).toBe(false)
-    expect(isRenderableTag('div onclick')).toBe(false)
+describe('tags', () => {
+  it.each(['div', 'h2', 'custom-element', 'my-element-2', 'svg'])('prints %s', (tag: string) => {
+    expect(isRenderableTag(tag)).toBe(true)
   })
 
+  it.each(['script', 'style', 'iframe', 'object', 'embed', 'div onclick', '1div', 'DIV', '', '-div', 'div>'])(
+    'refuses %j',
+    (tag: string) => {
+      expect(isRenderableTag(tag)).toBe(false)
+    }
+  )
+
   it('knows void tags', () => {
+    expect([...VOID_TAGS].sort()).toEqual(['br', 'hr', 'img', 'source', 'wbr'])
     expect(isVoidTag('img')).toBe(true)
     expect(isVoidTag('div')).toBe(false)
   })
+})
 
+describe('nodeAttributes', () => {
   it('merges the class into the attributes', () => {
     expect(nodeAttributes({ tag: 'img', class: 'widget-image', attrs: { src: 'a.webp', alt: '' } })).toEqual({
       src: 'a.webp',
@@ -35,10 +61,37 @@ describe('nodes', () => {
       class: 'widget-image'
     })
   })
+
+  it('returns an empty object for a bare node', () => {
+    expect(nodeAttributes({ tag: 'div' })).toEqual({})
+  })
+
+  it('skips an empty class', () => {
+    expect(nodeAttributes({ tag: 'div', class: '', attrs: { id: 'x' } })).toEqual({ id: 'x' })
+  })
+
+  it('lets the node class win over a class in attrs', () => {
+    expect(nodeAttributes({ tag: 'div', class: 'node', attrs: { class: 'attr' } })).toEqual({ class: 'node' })
+  })
+
+  it('does not change the node', () => {
+    const attrs: Record<string, string> = { id: 'x' }
+    nodeAttributes({ tag: 'div', class: 'a', attrs })
+
+    expect(attrs).toEqual({ id: 'x' })
+  })
 })
 
 describe('stylesheets', () => {
   it('keeps the order and drops duplicates', () => {
     expect(getStylesheets({ css: ['generic.css', 'design/1.css', 'generic.css'] })).toEqual(['generic.css', 'design/1.css'])
+  })
+
+  it('returns nothing for content without styles', () => {
+    expect(getStylesheets({ css: [] })).toEqual([])
+  })
+
+  it('points at the Pobo CDN for generic.css', () => {
+    expect(GENERIC_CSS_URL).toBe('https://image.pobo.space/assets/generic.css')
   })
 })

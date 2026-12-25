@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 6,
+      "rootClass": "widget-advantages-three",
+      "type": "benefit",
+      "nodes": [
+        {
+          "tag": "div",
+          "class": "widget-advantages-three",
+          "children": [
+            {
+              "tag": "div",
+              "class": "widget-advantages-three__item",
+              "children": [
+                {
+                  "tag": "img",
+                  "class": "widget-advantages-three__icon",
+                  "attrs": {
+                    "src": "https://image.pobo.space/demo/icon-1.png",
+                    "alt": "",
+                    "loading": "lazy"
+                  }
+                },
+                {
+                  "tag": "h3",
+                  "class": "widget-advantages-three__title",
+                  "text": "Handmade"
+                },
+                {
+                  "tag": "div",
+                  "class": "widget-advantages-three__text",
+                  "html": "<p>Every piece is unique.</p>"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "class": "widget-advantages-three__item",
+              "children": [
+                {
+                  "tag": "img",
+                  "class": "widget-advantages-three__icon",
+                  "attrs": {
+                    "src": "https://image.pobo.space/demo/icon-2.png",
+                    "alt": "",
+                    "loading": "lazy"
+                  }
+                },
+                {
+                  "tag": "h3",
+                  "class": "widget-advantages-three__title",
+                  "text": "Safe glaze"
+                },
+                {
+                  "tag": "div",
+                  "class": "widget-advantages-three__text",
+                  "html": "<p>Free of lead and cadmium.</p>"
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "class": "widget-advantages-three__item",
+              "children": [
+                {
+                  "tag": "img",
+                  "class": "widget-advantages-three__icon",
+                  "attrs": {
+                    "src": "https://image.pobo.space/demo/icon-3.png",
+                    "alt": "",
+                    "loading": "lazy"
+                  }
+                },
+                {
+                  "tag": "h3",
+                  "class": "widget-advantages-three__title",
+                  "text": "Small workshop"
+                },
+                {
+                  "tag": "div",
+                  "class": "widget-advantages-three__text",
+                  "html": "<p>Made by a family studio.</p>"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 65,
+      "rootClass": "widget-infobox",
+      "type": "section",
+      "nodes": [
+        {
+          "tag": "div",
+          "class": "widget-infobox widget-infobox--warning",
+          "attrs": {
+            "role": "note"
+          },
+          "children": [
+            {
+              "tag": "strong",
+              "class": "widget-infobox__title",
+              "text": "Warning"
+            },
+            {
+              "tag": "span",
+              "class": "widget-infobox__text",
+              "text": "Not suitable for induction hobs."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

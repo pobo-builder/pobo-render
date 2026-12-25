@@ -1,7 +1,20 @@
-import { createElement } from 'react'
+import { Fragment, createElement } from 'react'
 import type { ComponentType, ReactElement, ReactNode } from 'react'
-import { isRenderableTag, isSupportedVersion, isVoidTag, nodeAttributes } from '@pobo/core'
-import type { PoboContent as PoboContentData, PoboNode } from '@pobo/core'
+import {
+  carouselArrowLabels,
+  isCarouselNode,
+  isProductNode,
+  isRenderableTag,
+  isSupportedVersion,
+  isVoidTag,
+  nodeAttributes,
+  resolveProductSlots
+} from '@pobo/core'
+import type { PoboContent as PoboContentData, PoboNode, PoboProductOverrides, PoboProductSlot } from '@pobo/core'
+import { toReactProps } from './attributes'
+import { PoboCarousel } from './PoboCarousel'
+import { PendingCard, ProductCard } from './ProductCard'
+import type { AddToCart, ProductCardProps } from './ProductCard'
 
 export type PoboNodeComponents = Partial<Record<string, ComponentType<{ node: PoboNode }>>>
 
@@ -11,16 +24,30 @@ export interface PoboContentProps {
   components?: PoboNodeComponents
   /** Widget styles in generic.css expect this wrapper id. */
   rootId?: string
+  /** The app's own product data (price, stock…), keyed by Pobo product id or host product id. */
+  products?: PoboProductOverrides
+  /** Replaces the product card. Gets `product` and `addToCart`. */
+  productCard?: ComponentType<ProductCardProps>
+  /** Without it the cart button is a plain link. */
+  onAddToCart?: AddToCart
 }
 
-// React wants `className`, the tree carries plain HTML attribute names.
-const toReactProps = (attributes: Record<string, string>, key: number): Record<string, unknown> => {
-  const { class: className, ...rest } = attributes
+export const PoboContent = ({
+  content,
+  components = {},
+  rootId = 'pobo-all-content',
+  products = {},
+  productCard: Card = ProductCard,
+  onAddToCart
+}: PoboContentProps): ReactElement => {
+  const renderSlot = (slot: PoboProductSlot): ReactNode =>
+    slot.kind === 'pending' ? (
+      <PendingCard key={'pending-' + slot.externalId} externalId={slot.externalId} />
+    ) : (
+      <Card key={String(slot.product.id)} product={slot.product} addToCart={onAddToCart} />
+    )
 
-  return className === undefined ? { ...rest, key } : { ...rest, className, key }
-}
-
-export const PoboContent = ({ content, components = {}, rootId = 'pobo-all-content' }: PoboContentProps): ReactElement => {
+  // Blocked tags are dropped here, so renderNode only ever gets printable nodes or overrides.
   const renderNodes = (nodes: PoboNode[]): ReactNode[] =>
     nodes.filter((node) => components[node.tag] !== undefined || isRenderableTag(node.tag)).map(renderNode)
 
@@ -31,11 +58,19 @@ export const PoboContent = ({ content, components = {}, rootId = 'pobo-all-conte
       return <Override key={key} node={node} />
     }
 
-    if (!isRenderableTag(node.tag)) {
-      return null
+    if (isProductNode(node)) {
+      return <Fragment key={key}>{resolveProductSlots(node, products).map(renderSlot)}</Fragment>
     }
 
-    const props: Record<string, unknown> = toReactProps(nodeAttributes(node), key)
+    const props: Record<string, unknown> = { ...toReactProps(nodeAttributes(node)), key }
+
+    if (isCarouselNode(node)) {
+      return (
+        <PoboCarousel key={key} tag={node.tag} props={toReactProps(nodeAttributes(node))} labels={carouselArrowLabels(content.lang)}>
+          {renderNodes(node.children ?? [])}
+        </PoboCarousel>
+      )
+    }
 
     if (isVoidTag(node.tag)) {
       return createElement(node.tag, props)

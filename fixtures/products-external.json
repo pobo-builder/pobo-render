@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 327,
+      "rootClass": "rc-product-carousel",
+      "type": null,
+      "nodes": [
+        {
+          "tag": "div",
+          "class": "rc-product-carousel pb-carousel-container",
+          "children": [
+            {
+              "tag": "div",
+              "class": "pb-carousel-inner",
+              "children": [
+                {
+                  "tag": "product",
+                  "externalIds": [
+                    "HOST-1",
+                    "HOST-2"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

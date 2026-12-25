@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 1,
+      "rootClass": null,
+      "type": null,
+      "nodes": [
+        {
+          "tag": "p",
+          "class": "t",
+          "text": "<script>alert(\"x\")</script> & 'apostrophe' > 3 < 5"
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "https://example.com/?a=1&b=\"2\"",
+            "title": "Tom & Jerry \"TM\""
+          },
+          "text": "Link & more"
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,10 @@
 {
   "version": 1,
-  "lang": "cs",
+  "lang": "en",
   "designId": null,
-  "css": ["https://image.pobo.space/assets/generic.css"],
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
   "widgets": [
     {
       "id": 1,
@@ -14,10 +16,29 @@
           "tag": "div",
           "class": "widget-header-text",
           "children": [
-            { "tag": "h2", "class": "widget-header-text__title", "text": "Hrnek na čaj & kávu" },
-            { "tag": "div", "class": "widget-header-text__text", "html": "<p>Vydrží <strong>myčku</strong>.</p>" },
-            { "tag": "img", "class": "widget-header-text__image", "attrs": { "src": "https://image.pobo.space/demo/mug.webp", "alt": "Hrnek", "loading": "lazy" } },
-            { "tag": "script", "text": "alert(1)" }
+            {
+              "tag": "h2",
+              "class": "widget-header-text__title",
+              "text": "Tea & coffee mug"
+            },
+            {
+              "tag": "div",
+              "class": "widget-header-text__text",
+              "html": "<p>It survives <strong>the dishwasher</strong>.</p>"
+            },
+            {
+              "tag": "img",
+              "class": "widget-header-text__image",
+              "attrs": {
+                "src": "https://image.pobo.space/demo/mug.webp",
+                "alt": "Mug",
+                "loading": "lazy"
+              }
+            },
+            {
+              "tag": "script",
+              "text": "alert(1)"
+            }
           ]
         }
       ]

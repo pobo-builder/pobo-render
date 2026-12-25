@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 1,
+      "rootClass": null,
+      "type": null,
+      "nodes": [
+        {
+          "tag": "div",
+          "class": "no-text"
+        },
+        {
+          "tag": "div",
+          "class": "empty-children",
+          "children": [],
+          "text": "text instead of empty children"
+        },
+        {
+          "tag": "span",
+          "text": ""
+        },
+        {
+          "tag": "p",
+          "class": "zero",
+          "text": "0"
+        }
+      ]
+    }
+  ]
+}

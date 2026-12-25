@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": 1,
+  "css": [
+    "https://image.pobo.space/assets/generic.css",
+    "https://image.pobo.space/design/1.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 73,
+      "rootClass": "widget-quotation-card",
+      "type": "testimonial",
+      "nodes": [
+        {
+          "tag": "figure",
+          "class": "widget-quotation-card",
+          "children": [
+            {
+              "tag": "blockquote",
+              "class": "widget-quotation-card__quote",
+              "html": "<p>“The best mug I have ever owned.”</p>"
+            },
+            {
+              "tag": "figcaption",
+              "class": "widget-quotation-card__author",
+              "children": [
+                {
+                  "tag": "img",
+                  "class": "widget-quotation-card__photo",
+                  "attrs": {
+                    "src": "https://image.pobo.space/demo/jane.webp",
+                    "alt": "Jane D.",
+                    "loading": "lazy"
+                  }
+                },
+                {
+                  "tag": "span",
+                  "text": "Jane D., customer"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

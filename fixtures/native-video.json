@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 1,
+      "rootClass": "widget-video",
+      "type": "video",
+      "nodes": [
+        {
+          "tag": "div",
+          "class": "widget-video",
+          "children": [
+            {
+              "tag": "video",
+              "class": "widget-video__player",
+              "attrs": {
+                "controls": "",
+                "muted": "",
+                "loop": "",
+                "playsinline": "",
+                "autoplay": "",
+                "poster": "https://image.pobo.space/demo/poster.webp",
+                "preload": "none"
+              },
+              "children": [
+                {
+                  "tag": "source",
+                  "attrs": {
+                    "src": "https://image.pobo.space/demo/clip.mp4",
+                    "type": "video/mp4"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

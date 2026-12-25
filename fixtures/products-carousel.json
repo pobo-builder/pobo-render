@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 327,
+      "rootClass": "rc-product-carousel",
+      "type": null,
+      "nodes": [
+        {
+          "tag": "div",
+          "class": "rc-product-carousel pb-carousel-container",
+          "children": [
+            {
+              "tag": "h2",
+              "class": "rc-product-carousel__title",
+              "text": "You might also like"
+            },
+            {
+              "tag": "div",
+              "class": "pb-carousel-inner",
+              "children": [
+                {
+                  "tag": "product",
+                  "products": [
+                    {
+                      "id": 101,
+                      "code": "MUG-350",
+                      "name": "Stoneware mug 350 ml",
+                      "url": "https://example.com/product/mug-350",
+                      "image": "https://image.pobo.space/demo/mug-350.webp",
+                      "price": "$24.00",
+                      "availability": "In stock",
+                      "inStock": true,
+                      "hasVariants": false,
+                      "cartHref": "https://example.com/cart/add/mug-350",
+                      "cartLabel": "Add to cart",
+                      "guid": "5f1c2a3e-0000-4000-8000-000000000101"
+                    },
+                    {
+                      "id": 102,
+                      "code": "MUG-500",
+                      "name": "Large mug 500 ml",
+                      "url": "https://example.com/product/mug-500",
+                      "image": "https://image.pobo.space/demo/mug-500.webp",
+                      "price": "$27.00",
+                      "availability": "In stock",
+                      "inStock": true,
+                      "hasVariants": false,
+                      "cartHref": "https://example.com/cart/add/mug-500",
+                      "cartLabel": "Add to cart",
+                      "priceBefore": "$32.00"
+                    },
+                    {
+                      "id": 103,
+                      "code": "CUP-SET",
+                      "name": "Espresso cup set",
+                      "url": "https://example.com/product/cup-set",
+                      "image": "https://image.pobo.space/demo/cup-set.webp",
+                      "price": "$39.00",
+                      "availability": "Sold out",
+                      "inStock": false,
+                      "hasVariants": false,
+                      "cartHref": "https://example.com/cart/add/cup-set",
+                      "cartLabel": "Add to cart"
+                    },
+                    {
+                      "id": 104,
+                      "code": "TEAPOT",
+                      "name": "Teapot with infuser",
+                      "url": "https://example.com/product/teapot",
+                      "image": "https://image.pobo.space/demo/teapot.webp",
+                      "price": "from $45.00",
+                      "availability": "In stock",
+                      "inStock": true,
+                      "hasVariants": true,
+                      "cartHref": "https://example.com/cart/add/teapot",
+                      "cartLabel": "Add to cart"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

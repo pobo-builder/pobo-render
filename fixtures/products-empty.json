@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 328,
+      "rootClass": "rc-product-grid",
+      "type": null,
+      "nodes": [
+        {
+          "tag": "div",
+          "class": "rc-product-grid",
+          "children": [
+            {
+              "tag": "product",
+              "products": []
+            },
+            {
+              "tag": "product"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

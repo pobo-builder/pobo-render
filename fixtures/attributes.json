@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": null,
+  "css": [
+    "https://image.pobo.space/assets/generic.css"
+  ],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 1,
+      "rootClass": null,
+      "type": null,
+      "nodes": [
+        {
+          "tag": "div",
+          "class": "",
+          "attrs": {
+            "data-pobo-id": "5",
+            "aria-label": "Label",
+            "role": "group",
+            "id": "block"
+          },
+          "text": "an empty class is left out"
+        },
+        {
+          "tag": "div",
+          "class": "rc-hotspot__point",
+          "attrs": {
+            "style": "--pobo-hotspot-x: 42%; --pobo-hotspot-y:17.5%"
+          },
+          "text": "point"
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "style": "background-image: url('data:image/svg+xml;utf8,<svg/>'); -webkit-line-clamp: 2; -ms-flex: 1; margin-top: 8px;"
+          },
+          "text": "style"
+        },
+        {
+          "tag": "img",
+          "attrs": {
+            "src": "https://image.pobo.space/demo/c.webp",
+            "srcset": "https://image.pobo.space/demo/c.webp 1x, https://image.pobo.space/demo/c@2x.webp 2x",
+            "sizes": "(max-width: 600px) 100vw, 600px",
+            "alt": "",
+            "loading": "lazy",
+            "fetchpriority": "low",
+            "crossorigin": "anonymous",
+            "referrerpolicy": "no-referrer"
+          }
+        },
+        {
+          "tag": "label",
+          "attrs": {
+            "for": "field",
+            "tabindex": "0",
+            "accesskey": "p"
+          },
+          "text": "Field label"
+        },
+        {
+          "tag": "a",
+          "class": "btn",
+          "attrs": {
+            "href": "https://example.com",
+            "target": "_blank",
+            "rel": "noopener"
+          },
+          "text": "Out"
+        },
+        {
+          "tag": "time",
+          "attrs": {
+            "datetime": "2026-12-25"
+          },
+          "text": "Dec 25"
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "itemscope": "",
+            "itemtype": "https://schema.org/Product",
+            "itemprop": "offers",
+            "hidden": ""
+          },
+          "text": "microdata"
+        }
+      ]
+    }
+  ]
+}

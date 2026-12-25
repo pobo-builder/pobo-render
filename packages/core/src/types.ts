@@ -1,7 +1,7 @@
 /**
- * Shape of the JSON tree endpoint (`?format=tree`), see `doc/claude/plan-pobo-render.md` in pobo-laravel.
- * The server prepares the tree (language, images, scales, hotspots, product cards, sanitizing);
- * the renderer only prints it.
+ * Shape of the content tree endpoint (`GET /api/v3/content-tree/{entity}/{id}`), see
+ * `doc/claude/plan-content-tree-endpoint.md` in pobo-laravel. The server prepares the tree (language, images, scales,
+ * hotspots, product cards, sanitizing); the renderer only prints it.
  */
 export interface PoboNode {
   tag: string
@@ -40,12 +40,24 @@ export interface PoboProductCard {
 /** Product data the app supplies, keyed by Pobo product id or host product id. */
 export type PoboProductOverrides = Record<string, Partial<PoboProductCard>>
 
+/**
+ * `page` = the whole Pobo page of the entity in one widget (`#pobo-inner-content`, the widgets, sharing, author), the
+ * shape the content tree endpoint sends: template styles address blocks by their position on the page, so the page
+ * cannot be split into widgets. Any other value is one widget.
+ */
+export type PoboWidgetType = 'page' | (string & {})
+
 export interface PoboWidget {
   id: number
   widgetId: number
   rootClass: string | null
-  type: string | null
+  type: PoboWidgetType | null
   nodes: PoboNode[]
+}
+
+/** Attributes of the `#pobo-all-content` wrapper on the eshop page (`data-pobo-content`, `data-pobo-design-id`…). */
+export interface PoboRoot {
+  attrs?: Record<string, string>
 }
 
 export interface PoboContent {
@@ -53,5 +65,7 @@ export interface PoboContent {
   lang: string
   designId: number | null
   css: string[]
+  /** Since the content tree endpoint; older trees have none. */
+  root?: PoboRoot
   widgets: PoboWidget[]
 }

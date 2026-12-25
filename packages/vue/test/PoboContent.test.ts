@@ -31,6 +31,22 @@ describe('PoboContent', () => {
     expect(wrapper.attributes('lang')).toBe('en')
   })
 
+  it('puts the data attributes of the eshop wrapper on the root and keeps its id and language', () => {
+    const { content } = loadFixture('page')
+    const wrapper = mount(PoboContent, { props: { content: { ...content, root: { attrs: { ...content.root?.attrs, id: 'x', onclick: 'alert(1)' } } } } })
+
+    expect(wrapper.attributes()).toEqual({
+      'data-pobo-content': 'product',
+      'data-pobo-design-id': '1',
+      'data-pobo-page-id': '101',
+      'data-pobo-lang': 'default',
+      'data-pobo-version': '2.0',
+      id: 'pobo-all-content',
+      lang: 'en'
+    })
+    expect(wrapper.find('#pobo-inner-content #pobo-standard-widget [data-pobo-widget-id="8"]').exists()).toBe(true)
+  })
+
   it('takes another wrapper id', () => {
     const wrapper = mount(PoboContent, { props: { content: withNodes([]), rootId: 'pobo-detail' } })
 

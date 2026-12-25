@@ -3,8 +3,8 @@
 Render [Pobo Page Builder](https://www.pobo.space) content in Vue and React from its JSON tree, instead of injecting
 finished HTML.
 
-> **Status: preview.** The packages are on npm, but the JSON endpoint of the Pobo API (`?format=tree`)
-> is not public yet, so there is no production data to render. The tree shape may change until 1.0.
+> **Status: preview.** The packages are on npm; the content tree endpoint of the Pobo API (below) is not deployed
+> yet, so there is no production data to render. The tree shape may change until 1.0.
 
 | Package                         | npm                                                                                     | What it does                                                    |
 |---------------------------------|-----------------------------------------------------------------------------------------|-----------------------------------------------------------------|
@@ -59,6 +59,53 @@ export default defineNuxtConfig({
 
 Load the stylesheets from `content.css` (`getStylesheets()` in `@pobo/core`) in your document head. Replace any node
 with your own component through the `components` prop, e.g. `{ img: NuxtImg }`.
+
+## Loading content from the Pobo API
+
+```
+GET https://api.pobo.space/api/v3/content-tree/{entity}/{id}?lang=cs
+```
+
+`entity` is `product`, `category` or `blog`; `id` is the id of the entity in your eshop platform (on the Pobo
+platform, the Pobo id). Without `lang` you get the main language of the eshop. One entity per request — there is no
+list. The endpoint is part of the SaaS tariff; the token, the public key and the allowed domains are in the Pobo admin
+under **Integrations → Headless (Vue and React)**.
+
+**From your server** (SSR, Nuxt server routes, Next.js server components) send a content tree token:
+
+```ts
+const content = await fetch(`https://api.pobo.space/api/v3/content-tree/product/${id}?lang=cs`, {
+  headers: { Authorization: `Bearer ${process.env.POBO_CONTENT_TREE_TOKEN}` },
+}).then((response) => response.json())
+```
+
+Keep the token on the server. It reads content only, but anyone holding it can read all of it.
+
+**From the browser** use the public key of the eshop in `?key=`. It works only on the eshop's own domain and on
+domains you allow in the Pobo admin (the `Origin` of the request is checked):
+
+```ts
+const url = `https://api.pobo.space/api/v3/content-tree/product/${id}?lang=cs&key=${publicKey}`
+```
+
+**Cache the answer on your side** (e.g. Nuxt `routeRules` with `swr`, Next.js `revalidate`) for a minute or more. The
+endpoint is rate limited — a token to 600 requests a minute, a key to 120 a minute per visitor IP — and Pobo already
+serves the latest content right after it is edited.
+
+| Status | Meaning                                                                                  |
+|--------|------------------------------------------------------------------------------------------|
+| `200`  | The tree; an entity without Pobo content answers an empty `widgets` list                  |
+| `401`  | No valid token or key                                                                    |
+| `403`  | A token of another kind, a domain that is not allowed, or an eshop without the SaaS tariff |
+| `404`  | The entity does not exist, is hidden, or belongs to another eshop (the same answer for all) |
+| `429`  | Over the rate limit                                                                      |
+
+When the SaaS tariff ends, the endpoint keeps serving the content as it was on the last day; new edits and new
+entities do not appear.
+
+The endpoint sends the whole Pobo page of the entity as one widget of the type `page`, with the attributes of the
+eshop's `#pobo-all-content` wrapper in `root.attrs`. `<PoboContent>` copies their `data-*` attributes to its wrapper,
+because template styles address blocks by their position on that page. Keep the default `rootId`.
 
 ## Products and carousels
 

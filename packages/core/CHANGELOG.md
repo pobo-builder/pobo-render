@@ -1,5 +1,15 @@
 # @pobo/core
 
+## 0.3.0
+
+### Minor Changes
+
+- Content of the Pobo content tree endpoint: `<PoboContent>` puts the `data-*` attributes of `root.attrs` (design id,
+  entity, revision) on the `#pobo-all-content` wrapper, so template styles and the Pobo tracker find them. Any other
+  attribute from the tree is ignored; the wrapper id and the content language always come from the renderer. New in
+  `@pobo/core`: `rootAttributes()`, `isPageWidget()`, `PAGE_WIDGET_TYPE` and the types `PoboRoot`, `PoboWidgetType` —
+  a widget of the type `page` is the whole Pobo page of the entity, which the endpoint sends as one widget.
+
 ## 0.2.0
 
 ### Minor Changes

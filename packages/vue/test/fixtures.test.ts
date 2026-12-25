@@ -5,7 +5,8 @@ import { mount } from '@vue/test-utils'
 import { PoboContent } from '../src'
 import { canonicalHtml, listFixtures, loadFixture } from '../../../fixtures'
 
-const ROOT = /^<div id="pobo-all-content" lang="[a-z]+">([\s\S]*)<\/div>$/
+// The wrapper carries the data attributes of `root.attrs` too; those are checked in the component tests.
+const ROOT = /^<div [^>]*\bid="pobo-all-content"[^>]*>([\s\S]*)<\/div>$/
 
 describe.each(listFixtures())('fixture %s', (name: string) => {
   const { content, html } = loadFixture(name)

@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "lang": "en",
+  "designId": 1,
+  "css": [
+    "https://image.pobo.space/assets/generic.css",
+    "https://image.pobo.space/assets/editor.css",
+    "https://image.pobo.space/design/1.css"
+  ],
+  "root": {
+    "attrs": {
+      "data-pobo-content": "product",
+      "data-pobo-design-id": "1",
+      "data-pobo-page-id": "101",
+      "data-pobo-lang": "default",
+      "data-pobo-version": "2.0"
+    }
+  },
+  "widgets": [
+    {
+      "id": 101,
+      "widgetId": 0,
+      "rootClass": null,
+      "type": "page",
+      "nodes": [
+        {
+          "tag": "div",
+          "attrs": { "id": "pobo-inner-content" },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": { "id": "pobo-standard-widget" },
+              "children": [
+                {
+                  "tag": "div",
+                  "class": "widget-container widget-section",
+                  "attrs": { "data-pobo-widget-id": "8", "data-pobo-unique-id": "1" },
+                  "children": [
+                    {
+                      "tag": "div",
+                      "class": "rc-image-right",
+                      "children": [
+                        { "tag": "h2", "class": "rc-image-right__header", "attrs": { "id": "pobo-section-1" }, "text": "Why our mug" },
+                        { "tag": "div", "class": "rc-image-right__text", "html": "<p>It survives <strong>the dishwasher</strong>.</p>" }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "class": "widget-container widget-image",
+                  "attrs": { "data-pobo-widget-id": "12", "data-pobo-unique-id": "2" },
+                  "children": [
+                    { "tag": "img", "class": "rc-image", "attrs": { "src": "https://image.pobo.space/demo/mug.webp", "alt": "Mug", "loading": "lazy" } }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": { "id": "pobo-author" },
+              "children": [
+                { "tag": "span", "class": "pobo-author__name", "text": "Jane Example" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

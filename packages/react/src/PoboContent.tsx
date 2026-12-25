@@ -8,7 +8,8 @@ import {
   isSupportedVersion,
   isVoidTag,
   nodeAttributes,
-  resolveProductSlots
+  resolveProductSlots,
+  rootAttributes
 } from '@pobo/core'
 import type { PoboContent as PoboContentData, PoboNode, PoboProductOverrides, PoboProductSlot } from '@pobo/core'
 import { toReactProps } from './attributes'
@@ -22,7 +23,7 @@ export interface PoboContentProps {
   content: PoboContentData
   /** Replaces a node by tag, e.g. `{ img: NextImage }`. The component gets the node as `node`. */
   components?: PoboNodeComponents
-  /** Widget styles in generic.css expect this wrapper id. */
+  /** Widget and template styles expect this wrapper id; keep it for content of the type `page`. */
   rootId?: string
   /** The app's own product data (price, stock…), keyed by Pobo product id or host product id. */
   products?: PoboProductOverrides
@@ -92,7 +93,7 @@ export const PoboContent = ({
   }
 
   return (
-    <div id={rootId} lang={content.lang}>
+    <div {...toReactProps(rootAttributes(content, rootId))}>
       {renderNodes(content.widgets.flatMap((widget) => widget.nodes))}
     </div>
   )

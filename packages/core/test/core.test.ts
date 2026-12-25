@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   GENERIC_CSS_URL,
+  PAGE_WIDGET_TYPE,
   PoboUnsupportedVersionError,
   SUPPORTED_VERSIONS,
   VOID_TAGS,
@@ -8,9 +9,12 @@ import {
   getStylesheets,
   isRenderableTag,
   isSupportedVersion,
+  isPageWidget,
   isVoidTag,
-  nodeAttributes
+  nodeAttributes,
+  rootAttributes
 } from '../src'
+import type { PoboContent } from '../src'
 
 describe('version', () => {
   it('supports version 1', () => {
@@ -93,5 +97,33 @@ describe('stylesheets', () => {
 
   it('points at the Pobo CDN for generic.css', () => {
     expect(GENERIC_CSS_URL).toBe('https://image.pobo.space/assets/generic.css')
+  })
+})
+
+describe('root', () => {
+  const content = (attrs?: Record<string, string>): Pick<PoboContent, 'lang' | 'root'> =>
+    attrs === undefined ? { lang: 'cs' } : { lang: 'cs', root: { attrs } }
+
+  it('keeps the data attributes of the eshop wrapper and puts the wrapper id and language last', () => {
+    expect(
+      rootAttributes(content({ 'data-pobo-content': 'product', 'data-pobo-design-id': '1', id: 'other', lang: 'de' }), 'pobo-all-content')
+    ).toEqual({ 'data-pobo-content': 'product', 'data-pobo-design-id': '1', id: 'pobo-all-content', lang: 'cs' })
+  })
+
+  it('drops anything that is not a data attribute', () => {
+    expect(
+      rootAttributes(content({ onclick: 'alert(1)', style: 'display:none', class: 'x', 'data-': 'empty', 'data-Upper': 'x' }), 'pobo-all-content')
+    ).toEqual({ id: 'pobo-all-content', lang: 'cs' })
+  })
+
+  it('works for trees without a root', () => {
+    expect(rootAttributes(content(), 'pobo-detail')).toEqual({ id: 'pobo-detail', lang: 'cs' })
+  })
+
+  it('tells the whole page from one widget', () => {
+    expect(PAGE_WIDGET_TYPE).toBe('page')
+    expect(isPageWidget({ type: 'page' })).toBe(true)
+    expect(isPageWidget({ type: 'section' })).toBe(false)
+    expect(isPageWidget({ type: null })).toBe(false)
   })
 })

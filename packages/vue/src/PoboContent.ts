@@ -8,7 +8,8 @@ import {
   isSupportedVersion,
   isVoidTag,
   nodeAttributes,
-  resolveProductSlots
+  resolveProductSlots,
+  rootAttributes
 } from '@pobo/core'
 import type { PoboContent as PoboContentData, PoboNode, PoboProductCard, PoboProductOverrides, PoboProductSlot } from '@pobo/core'
 import { PoboCarousel } from './PoboCarousel'
@@ -23,7 +24,7 @@ export const PoboContent = defineComponent({
     content: { type: Object as PropType<PoboContentData>, required: true },
     /** Replaces a node by tag, e.g. `{ img: NuxtImg }`. The component gets the node as `node`. */
     components: { type: Object as PropType<PoboNodeComponents>, default: () => ({}) },
-    /** Widget styles in generic.css expect this wrapper id. */
+    /** Widget and template styles expect this wrapper id; keep it for content of the type `page`. */
     rootId: { type: String, default: 'pobo-all-content' },
     /** The app's own product data (price, stock…), keyed by Pobo product id or host product id. */
     products: { type: Object as PropType<PoboProductOverrides>, default: () => ({}) },
@@ -93,7 +94,7 @@ export const PoboContent = defineComponent({
         console.warn('[pobo] Unsupported content version ' + String(props.content.version) + ', rendering it anyway')
       }
 
-      return h('div', { id: props.rootId, lang: props.content.lang }, renderNodes(props.content.widgets.flatMap((widget) => widget.nodes)))
+      return h('div', rootAttributes(props.content, props.rootId), renderNodes(props.content.widgets.flatMap((widget) => widget.nodes)))
     }
   }
 })

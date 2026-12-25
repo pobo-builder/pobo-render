@@ -25,6 +25,19 @@ describe('PoboContent', () => {
     expect(markup.startsWith('<div id="pobo-all-content" lang="en">')).toBe(true)
   })
 
+  it('puts the data attributes of the eshop wrapper on the root and keeps its id and language', () => {
+    const { content } = loadFixture('page')
+    const markup = renderToStaticMarkup(
+      <PoboContent content={{ ...content, root: { attrs: { ...content.root?.attrs, id: 'x', onclick: 'alert(1)' } } }} />
+    )
+
+    expect(markup.startsWith(
+      '<div data-pobo-content="product" data-pobo-design-id="1" data-pobo-page-id="101" data-pobo-lang="default" data-pobo-version="2.0" id="pobo-all-content" lang="en">'
+    )).toBe(true)
+    expect(markup).not.toContain('onclick')
+    expect(markup).toContain('<div id="pobo-inner-content"><div id="pobo-standard-widget">')
+  })
+
   it('takes another wrapper id', () => {
     expect(renderToStaticMarkup(<PoboContent content={withNodes([])} rootId="pobo-detail" />)).toBe(
       '<div id="pobo-detail" lang="en"></div>'

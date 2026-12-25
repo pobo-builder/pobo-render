@@ -1,6 +1,6 @@
 {
   "name": "@pobo/vue",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Render Pobo Page Builder content in Vue 3 and Nuxt from its JSON tree",
   "keywords": [
     "pobo",
@@ -57,7 +57,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@pobo/core": "0.0.0",
+    "@pobo/core": "0.1.0",
     "@nuxt/kit": "^4.7.1"
   },
   "peerDependencies": {

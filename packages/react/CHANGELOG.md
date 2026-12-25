@@ -1,5 +1,13 @@
 # @pobo/react
 
+## 0.1.1
+
+### Patch Changes
+
+- 75b92df: README: the packages are a preview, the JSON endpoint of the Pobo API is not public yet.
+- Updated dependencies [75b92df]
+  - @pobo/core@0.1.1
+
 ## 0.1.0
 
 ### Minor Changes

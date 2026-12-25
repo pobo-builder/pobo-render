@@ -1,6 +1,6 @@
 {
   "name": "@pobo/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Framework-agnostic types and helpers for rendering Pobo Page Builder content from its JSON tree",
   "keywords": [
     "pobo",

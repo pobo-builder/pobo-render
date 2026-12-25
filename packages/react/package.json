@@ -1,6 +1,6 @@
 {
   "name": "@pobo/react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Render Pobo Page Builder content in React and Next.js from its JSON tree",
   "keywords": [
     "pobo",
@@ -51,7 +51,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@pobo/core": "0.1.0"
+    "@pobo/core": "0.1.1"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0"

@@ -1,0 +1,101 @@
+name: Release
+
+# Publishing a GitHub Release publishes the packages to npm; a manual run is a dry run by default.
+# Versions come from changesets: `npm run changeset`, then `npx changeset version` bumps all three
+# packages together (fixed group). Commit and push, then publish a release with the tag `v<version>`.
+# A release marked as pre-release goes to npm under the `next` dist-tag, not `latest`.
+#
+# npm authenticates this workflow through trusted publishing (OIDC), no token is stored.
+# Each package needs the trusted publisher set on npmjs.com: pobo-builder/pobo-render, release.yml.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (build, test, pack; no publish)'
+        type: boolean
+        default: true
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Test and publish to npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || github.ref }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: 'https://registry.npmjs.org'
+
+      # Trusted publishing needs npm 11.5 or newer.
+      - run: npm install --global npm@^11.5.1
+
+      - run: npm ci --ignore-scripts
+
+      - run: npm run build
+
+      - run: npm run typecheck
+
+      - run: npm test
+
+      - name: Check the tag matches every package version
+        id: version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./packages/core/package.json').version")
+          for package in core vue react; do
+            PACKAGE_VERSION=$(node -p "require('./packages/${package}/package.json').version")
+            if [[ "${PACKAGE_VERSION}" != "${VERSION}" ]]; then
+              echo "::error::@pobo/${package} is ${PACKAGE_VERSION}, @pobo/core is ${VERSION}"
+              exit 1
+            fi
+          done
+          if [[ "${GITHUB_EVENT_NAME}" == "release" && "${RELEASE_TAG}" != "v${VERSION}" ]]; then
+            echo "::error::Release tag ${RELEASE_TAG} does not match package version ${VERSION} (expected v${VERSION})"
+            exit 1
+          fi
+          if [[ "${VERSION}" == "0.0.0" ]]; then
+            echo "::error::Version 0.0.0 is the unreleased placeholder, run npx changeset version first"
+            exit 1
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Pack (contents check)
+        run: |
+          for package in core vue react; do
+            npm pack --dry-run --workspace "packages/${package}"
+          done
+
+      # core first: vue and react depend on it.
+      - name: Publish to npm
+        if: ${{ github.event_name == 'release' || inputs.dry_run == false }}
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          DIST_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
+        run: |
+          set -euo pipefail
+          for package in core vue react; do
+            if npm view "@pobo/${package}@${VERSION}" version >/dev/null 2>&1; then
+              echo "::notice::@pobo/${package}@${VERSION} is already on npm, skipping."
+              continue
+            fi
+            npm publish --workspace "packages/${package}" --access public --provenance --tag "${DIST_TAG}"
+          done

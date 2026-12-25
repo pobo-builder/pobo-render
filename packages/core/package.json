@@ -2,7 +2,24 @@
   "name": "@pobo/core",
   "version": "0.0.0",
   "description": "Framework-agnostic types and helpers for rendering Pobo Page Builder content from its JSON tree",
+  "keywords": [
+    "pobo",
+    "page-builder",
+    "renderer",
+    "headless",
+    "ecommerce"
+  ],
   "license": "MIT",
+  "author": "Page Builder s.r.o.",
+  "homepage": "https://github.com/pobo-builder/pobo-render/tree/master/packages/core#readme",
+  "bugs": {
+    "url": "https://github.com/pobo-builder/pobo-render/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pobo-builder/pobo-render.git",
+    "directory": "packages/core"
+  },
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -16,12 +33,16 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/pobo-builder/pobo-render.git",
-    "directory": "packages/core"
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   },
   "scripts": {
     "build": "tsup",

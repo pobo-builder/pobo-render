@@ -2,7 +2,26 @@
   "name": "@pobo/vue",
   "version": "0.0.0",
   "description": "Render Pobo Page Builder content in Vue 3 and Nuxt from its JSON tree",
+  "keywords": [
+    "pobo",
+    "page-builder",
+    "vue",
+    "nuxt",
+    "nuxt-module",
+    "headless",
+    "ecommerce"
+  ],
   "license": "MIT",
+  "author": "Page Builder s.r.o.",
+  "homepage": "https://github.com/pobo-builder/pobo-render/tree/master/packages/vue#readme",
+  "bugs": {
+    "url": "https://github.com/pobo-builder/pobo-render/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pobo-builder/pobo-render.git",
+    "directory": "packages/vue"
+  },
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -21,12 +40,16 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/pobo-builder/pobo-render.git",
-    "directory": "packages/vue"
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   },
   "scripts": {
     "build": "tsup",

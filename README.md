@@ -1,6 +1,6 @@
 # pobo-render
 
-Render [Pobo Page Builder](https://www.pobo.cz) content in Vue and React from its JSON tree, instead of injecting
+Render [Pobo Page Builder](https://www.pobo.space) content in Vue and React from its JSON tree, instead of injecting
 finished HTML.
 
 > **Status: early skeleton, not published.** The JSON endpoint (`?format=tree`) does not exist yet

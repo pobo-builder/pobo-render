@@ -12,6 +12,9 @@ updates:
       # TypeScript 7 has no compiler API, tsup cannot generate type declarations with it
       - dependency-name: typescript
         versions: ['>=6']
+      # Types follow Node 24 used in CI; raise together with node-version in the workflows
+      - dependency-name: '@types/node'
+        versions: ['>=25']
   - package-ecosystem: github-actions
     directory: /
     target-branch: master

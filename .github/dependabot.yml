@@ -8,6 +8,10 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: development
+    ignore:
+      # TypeScript 7 has no compiler API, tsup cannot generate type declarations with it
+      - dependency-name: typescript
+        versions: ['>=6']
   - package-ecosystem: github-actions
     directory: /
     target-branch: master

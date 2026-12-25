@@ -24,9 +24,11 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm audit signatures
 
+  # Dependency review and CodeQL need GitHub Advanced Security on a private or internal repository,
+  # so they run once the repository is public.
   dependency-review:
     name: Dependency review
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && github.event.repository.visibility == 'public'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -40,6 +42,7 @@ jobs:
 
   codeql:
     name: CodeQL
+    if: github.event.repository.visibility == 'public'
     runs-on: ubuntu-latest
     permissions:
       contents: read

@@ -1,10 +1,11 @@
 # @pobo/react
 
-Render [Pobo Page Builder](https://www.pobo.cz) content in React and Next.js from its JSON tree,
+Render [Pobo Page Builder](https://www.pobo.space) content in React and Next.js from its JSON tree,
 instead of injecting finished HTML. Widgets keep their CSS classes, so `generic.css` and the
 eshop's template CSS style them exactly as in the Pobo editor.
 
-> **Early version.** The tree shape may change until 1.0.
+> **Preview.** The JSON endpoint of the Pobo API (`?format=tree`) is not public yet, so there is no
+> production data to render. The tree shape may change until 1.0.
 
 ```bash
 npm install @pobo/react

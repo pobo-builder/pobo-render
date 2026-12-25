@@ -1,11 +1,12 @@
 # @pobo/core
 
-Framework-agnostic building blocks for rendering [Pobo Page Builder](https://www.pobo.cz) content
+Framework-agnostic building blocks for rendering [Pobo Page Builder](https://www.pobo.space) content
 from its JSON tree. Used by [`@pobo/vue`](https://www.npmjs.com/package/@pobo/vue) and
 [`@pobo/react`](https://www.npmjs.com/package/@pobo/react); you only need it directly to build a
 renderer for another framework.
 
-> **Early version.** The tree shape may change until 1.0.
+> **Preview.** The JSON endpoint of the Pobo API (`?format=tree`) is not public yet, so there is no
+> production data to render. The tree shape may change until 1.0.
 
 ```bash
 npm install @pobo/core

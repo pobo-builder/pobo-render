@@ -3,14 +3,14 @@
 Render [Pobo Page Builder](https://www.pobo.space) content in Vue and React from its JSON tree, instead of injecting
 finished HTML.
 
-> **Status: early skeleton, not published.** The JSON endpoint (`?format=tree`) does not exist yet
-> and the tree shape may change until version 0.1.
+> **Status: preview.** The packages are on npm, but the JSON endpoint of the Pobo API (`?format=tree`)
+> is not public yet, so there is no production data to render. The tree shape may change until 1.0.
 
-| Package                         | What it does                                                    |
-|---------------------------------|-----------------------------------------------------------------|
-| [`@pobo/core`](packages/core)   | Types of the tree, version check, stylesheet list, node helpers |
-| [`@pobo/vue`](packages/vue)     | `<PoboContent>` for Vue 3 and a Nuxt module (`@pobo/vue/nuxt`)  |
-| [`@pobo/react`](packages/react) | `<PoboContent>` for React 18/19 and Next.js                     |
+| Package                         | npm                                                                                     | What it does                                                    |
+|---------------------------------|-----------------------------------------------------------------------------------------|-----------------------------------------------------------------|
+| [`@pobo/core`](packages/core)   | [![npm](https://img.shields.io/npm/v/@pobo/core)](https://www.npmjs.com/package/@pobo/core)   | Types of the tree, version check, stylesheet list, node helpers |
+| [`@pobo/vue`](packages/vue)     | [![npm](https://img.shields.io/npm/v/@pobo/vue)](https://www.npmjs.com/package/@pobo/vue)     | `<PoboContent>` for Vue 3 and a Nuxt module (`@pobo/vue/nuxt`)  |
+| [`@pobo/react`](packages/react) | [![npm](https://img.shields.io/npm/v/@pobo/react)](https://www.npmjs.com/package/@pobo/react) | `<PoboContent>` for React 18/19 and Next.js                     |
 
 ## How it works
 

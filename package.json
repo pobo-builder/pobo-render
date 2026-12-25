@@ -5,7 +5,8 @@
   "workspaces": [
     "packages/core",
     "packages/vue",
-    "packages/react"
+    "packages/react",
+    "packages/nuxt"
   ],
   "engines": {
     "node": ">=20"

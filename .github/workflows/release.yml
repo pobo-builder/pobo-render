@@ -61,7 +61,7 @@ jobs:
         run: |
           set -euo pipefail
           VERSION=$(node -p "require('./packages/core/package.json').version")
-          for package in core vue react; do
+          for package in core vue react nuxt; do
             PACKAGE_VERSION=$(node -p "require('./packages/${package}/package.json').version")
             if [[ "${PACKAGE_VERSION}" != "${VERSION}" ]]; then
               echo "::error::@pobo/${package} is ${PACKAGE_VERSION}, @pobo/core is ${VERSION}"
@@ -80,11 +80,11 @@ jobs:
 
       - name: Pack (contents check)
         run: |
-          for package in core vue react; do
+          for package in core vue react nuxt; do
             npm pack --dry-run --workspace "packages/${package}"
           done
 
-      # core first: vue and react depend on it.
+      # core first: vue and react depend on it, nuxt on vue.
       - name: Publish to npm
         if: ${{ github.event_name == 'release' || inputs.dry_run == false }}
         env:
@@ -92,9 +92,15 @@ jobs:
           DIST_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
         run: |
           set -euo pipefail
-          for package in core vue react; do
+          for package in core vue react nuxt; do
             if npm view "@pobo/${package}@${VERSION}" version >/dev/null 2>&1; then
               echo "::notice::@pobo/${package}@${VERSION} is already on npm, skipping."
+              continue
+            fi
+            # Trusted publishing can only be set up for a package that exists, so its very first
+            # version is published by hand (npm publish, then approve it under Staged Packages).
+            if ! npm view "@pobo/${package}" name >/dev/null 2>&1; then
+              echo "::warning::@pobo/${package} is not on npm yet: publish ${VERSION} by hand, then add the trusted publisher."
               continue
             fi
             npm publish --workspace "packages/${package}" --access public --provenance --tag "${DIST_TAG}"

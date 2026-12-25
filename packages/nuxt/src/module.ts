@@ -1,3 +1,5 @@
+import { createRequire } from 'node:module'
+import { dirname, join } from 'node:path'
 import { addComponent, defineNuxtModule } from '@nuxt/kit'
 import { GENERIC_CSS_URL } from '@pobo/core'
 
@@ -8,9 +10,16 @@ export interface ModuleOptions {
   genericCss: boolean
 }
 
+/**
+ * The component is resolved from this module, not from the app: with pnpm the app cannot see
+ * `@pobo/vue`, which is only a dependency of `@pobo/nuxt`.
+ */
+export const resolveVueEntry = (from: string = import.meta.url): string =>
+  join(dirname(createRequire(from).resolve('@pobo/vue/package.json')), 'dist', 'index.js')
+
 export default defineNuxtModule<ModuleOptions>({
   meta: {
-    name: '@pobo/vue',
+    name: '@pobo/nuxt',
     configKey: 'pobo',
     compatibility: { nuxt: '>=3.13.0' }
   },
@@ -22,7 +31,7 @@ export default defineNuxtModule<ModuleOptions>({
     addComponent({
       name: options.prefix + 'PoboContent',
       export: 'PoboContent',
-      filePath: '@pobo/vue'
+      filePath: resolveVueEntry()
     })
 
     if (options.genericCss) {
@@ -33,3 +42,12 @@ export default defineNuxtModule<ModuleOptions>({
     }
   }
 })
+
+declare module '@nuxt/schema' {
+  interface NuxtConfig {
+    pobo?: Partial<ModuleOptions>
+  }
+  interface NuxtOptions {
+    pobo?: ModuleOptions
+  }
+}

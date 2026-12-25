@@ -1,0 +1,61 @@
+{
+  "name": "@pobo/nuxt",
+  "version": "0.2.0",
+  "description": "Nuxt module for rendering Pobo Page Builder content from its JSON tree",
+  "keywords": [
+    "pobo",
+    "page-builder",
+    "nuxt",
+    "nuxt-module",
+    "vue",
+    "headless",
+    "ecommerce",
+    "cms"
+  ],
+  "license": "MIT",
+  "author": "Page Builder s.r.o.",
+  "homepage": "https://github.com/pobo-builder/pobo-render/tree/master/packages/nuxt#readme",
+  "bugs": {
+    "url": "https://github.com/pobo-builder/pobo-render/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pobo-builder/pobo-render.git",
+    "directory": "packages/nuxt"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/module.d.ts",
+      "import": "./dist/module.js"
+    }
+  },
+  "main": "./dist/module.js",
+  "types": "./dist/module.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@nuxt/kit": "^4.7.1",
+    "@pobo/core": "0.2.0",
+    "@pobo/vue": "0.2.0"
+  },
+  "peerDependencies": {
+    "nuxt": "^3.13.0 || ^4.0.0"
+  }
+}

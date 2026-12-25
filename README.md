@@ -9,8 +9,9 @@ finished HTML.
 | Package                         | npm                                                                                     | What it does                                                    |
 |---------------------------------|-----------------------------------------------------------------------------------------|-----------------------------------------------------------------|
 | [`@pobo/core`](packages/core)   | [![npm](https://img.shields.io/npm/v/@pobo/core)](https://www.npmjs.com/package/@pobo/core)   | Types of the tree, version check, stylesheet list, node helpers |
-| [`@pobo/vue`](packages/vue)     | [![npm](https://img.shields.io/npm/v/@pobo/vue)](https://www.npmjs.com/package/@pobo/vue)     | `<PoboContent>` for Vue 3 and a Nuxt module (`@pobo/vue/nuxt`)  |
+| [`@pobo/vue`](packages/vue)     | [![npm](https://img.shields.io/npm/v/@pobo/vue)](https://www.npmjs.com/package/@pobo/vue)     | `<PoboContent>` for Vue 3                                       |
 | [`@pobo/react`](packages/react) | [![npm](https://img.shields.io/npm/v/@pobo/react)](https://www.npmjs.com/package/@pobo/react) | `<PoboContent>` for React 18/19 and Next.js                     |
+| [`@pobo/nuxt`](packages/nuxt)   | [![npm](https://img.shields.io/npm/v/@pobo/nuxt)](https://www.npmjs.com/package/@pobo/nuxt)   | Nuxt module: auto-imports `<PoboContent>`, adds `generic.css`   |
 
 ## How it works
 
@@ -46,7 +47,7 @@ export default async function Product() {
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  modules: ['@pobo/vue/nuxt'],
+  modules: ['@pobo/nuxt'],
   pobo: {
     prefix: '',       // auto-imported component name prefix
     genericCss: true, // adds generic.css to the head of every page

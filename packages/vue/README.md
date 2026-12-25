@@ -1,6 +1,6 @@
 # @pobo/vue
 
-Render [Pobo Page Builder](https://www.pobo.space) content in Vue 3 and Nuxt from its JSON tree,
+Render [Pobo Page Builder](https://www.pobo.space) content in Vue 3 from its JSON tree,
 instead of injecting finished HTML. Widgets keep their CSS classes, so `generic.css` and the
 eshop's template CSS style them exactly as in the Pobo editor.
 
@@ -30,18 +30,8 @@ Load the stylesheets from `content.css` (`getStylesheets()` from `@pobo/core`) i
 
 ## Nuxt
 
-```ts
-// nuxt.config.ts
-export default defineNuxtConfig({
-  modules: ['@pobo/vue/nuxt'],
-  pobo: {
-    prefix: '',       // auto-imported component name prefix
-    genericCss: true, // adds generic.css to the head of every page
-  },
-})
-```
-
-`<PoboContent>` is then auto-imported.
+Use the Nuxt module [`@pobo/nuxt`](https://www.npmjs.com/package/@pobo/nuxt): it auto-imports
+`<PoboContent>` and adds `generic.css` to the head.
 
 ## Props
 

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "lang": "cs",
+  "designId": null,
+  "css": ["https://image.pobo.space/assets/generic.css"],
+  "widgets": [
+    {
+      "id": 1,
+      "widgetId": 4,
+      "rootClass": "widget-header-text",
+      "type": "section",
+      "nodes": [
+        {
+          "tag": "div",
+          "class": "widget-header-text",
+          "children": [
+            { "tag": "h2", "class": "widget-header-text__title", "text": "Hrnek na čaj & kávu" },
+            { "tag": "div", "class": "widget-header-text__text", "html": "<p>Vydrží <strong>myčku</strong>.</p>" },
+            { "tag": "img", "class": "widget-header-text__image", "attrs": { "src": "https://image.pobo.space/demo/mug.webp", "alt": "Hrnek", "loading": "lazy" } },
+            { "tag": "script", "text": "alert(1)" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -68,24 +68,129 @@ GET https://api.pobo.space/api/v3/content-tree/{entity}/{id}?lang=cs
 
 `entity` is `product`, `category` or `blog`; `id` is the id of the entity in your eshop platform (on the Pobo
 platform, the Pobo id). Without `lang` you get the main language of the eshop. One entity per request — there is no
-list. The endpoint is part of the SaaS tariff; the token, the public key and the allowed domains are in the Pobo admin
-under **Integrations → Headless (Vue and React)**.
+list. The endpoint is part of the SaaS tariff. In the Pobo admin you find:
 
-**From your server** (SSR, Nuxt server routes, Next.js server components) send a content tree token:
+- the **server token** under **Integrations → Keys and tokens** — create one with the purpose *Headless content (read
+  only)*; it is shown only once,
+- the **public key** and the **allowed domains** under **Integrations → Headless (Vue and React)**.
 
-```ts
-const content = await fetch(`https://api.pobo.space/api/v3/content-tree/product/${id}?lang=cs`, {
-  headers: { Authorization: `Bearer ${process.env.POBO_CONTENT_TREE_TOKEN}` },
-}).then((response) => response.json())
+Which one to use depends on where your website loads the content:
+
+| Your website                              | Credential                                   | Example                               |
+|-------------------------------------------|----------------------------------------------|---------------------------------------|
+| renders on a server (Nuxt SSR, Next.js)    | server token in `Authorization: Bearer`      | [Nuxt](#nuxt-ssr), [Next.js](#nextjs-app-router) |
+| runs only in the browser (Vite SPA)        | public key in `?key=`, allowed domains only  | [Vite](#vue-or-react-without-a-server-vite) |
+
+> Never put the server token into a variable the browser gets — `NUXT_PUBLIC_*`, `NEXT_PUBLIC_*` or `VITE_*` are
+> bundled into the page. The token reads only, but whoever has it can read all of your Pobo content.
+
+### Nuxt (SSR)
+
+The token lives in the private `runtimeConfig`, a server route calls Pobo and caches the answer, the page calls the
+server route — the browser never sees the token.
+
+```bash
+# .env
+NUXT_POBO_CONTENT_TREE_TOKEN=pst_…
 ```
 
-Keep the token on the server. It reads content only, but anyone holding it can read all of it.
-
-**From the browser** use the public key of the eshop in `?key=`. It works only on the eshop's own domain and on
-domains you allow in the Pobo admin (the `Origin` of the request is checked):
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+  modules: ['@pobo/nuxt'],
+  runtimeConfig: {
+    poboContentTreeToken: '', // filled from NUXT_POBO_CONTENT_TREE_TOKEN, server only
+  },
+})
+```
 
 ```ts
-const url = `https://api.pobo.space/api/v3/content-tree/product/${id}?lang=cs&key=${publicKey}`
+// server/api/pobo/[entity]/[id].get.ts
+const ENTITY = ['product', 'category', 'blog']
+
+export default defineCachedEventHandler(
+  async (event) => {
+    const { entity, id } = getRouterParams(event)
+    const { lang } = getQuery(event)
+
+    if (!ENTITY.includes(entity)) {
+      throw createError({ statusCode: 404 })
+    }
+
+    return $fetch(`https://api.pobo.space/api/v3/content-tree/${entity}/${encodeURIComponent(id)}`, {
+      query: { lang },
+      headers: { Authorization: `Bearer ${useRuntimeConfig(event).poboContentTreeToken}` },
+    })
+  },
+  { maxAge: 60, getKey: (event) => event.path },
+)
+```
+
+```vue
+<!-- pages/product/[id].vue -->
+<script setup lang="ts">
+  const route = useRoute()
+  const { data } = await useFetch(`/api/pobo/product/${route.params.id}`, { query: { lang: 'cs' } })
+</script>
+
+<template>
+  <PoboContent v-if="data" :content="data" />
+</template>
+```
+
+### Next.js (App Router)
+
+A server component reads the token from the environment; `revalidate` keeps the answer for a minute.
+
+```bash
+# .env.local
+POBO_CONTENT_TREE_TOKEN=pst_…
+```
+
+```tsx
+// app/product/[id]/page.tsx
+import { PoboContent } from '@pobo/react'
+import type { PoboContentData } from '@pobo/react'
+
+async function loadPobo(id: string): Promise<PoboContentData | null> {
+  const response = await fetch(`https://api.pobo.space/api/v3/content-tree/product/${encodeURIComponent(id)}?lang=cs`, {
+    headers: { Authorization: `Bearer ${process.env.POBO_CONTENT_TREE_TOKEN}` },
+    next: { revalidate: 60 },
+  })
+
+  return response.ok ? response.json() : null
+}
+
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  const content = await loadPobo((await params).id)
+
+  return content ? <PoboContent content={content} /> : null
+}
+```
+
+### Vue or React without a server (Vite)
+
+A single-page app has no place to hide a token, so it uses the public key. The key is meant to be visible; Pobo
+answers it only from the eshop's own domain and the domains allowed on the Headless page — add `localhost` there for
+development.
+
+```bash
+# .env
+VITE_POBO_PUBLIC_KEY=pobo_pk_…
+```
+
+```ts
+import type { PoboContentData } from '@pobo/vue' // or '@pobo/react'
+
+export async function loadPobo(entity: 'product' | 'category' | 'blog', id: string, lang: string): Promise<PoboContentData | null> {
+  const url = new URL(`https://api.pobo.space/api/v3/content-tree/${entity}/${encodeURIComponent(id)}`)
+  url.searchParams.set('lang', lang)
+  url.searchParams.set('key', import.meta.env.VITE_POBO_PUBLIC_KEY)
+
+  const response = await fetch(url)
+
+  return response.ok ? response.json() : null
+}
 ```
 
 **Cache the answer on your side** (e.g. Nuxt `routeRules` with `swr`, Next.js `revalidate`) for a minute or more. The

@@ -1,5 +1,13 @@
 # @pobo/core
 
+## 0.3.1
+
+### Patch Changes
+
+- Documentation: loading the content tree with the server token kept on the server (Nuxt `runtimeConfig` with a cached
+  server route, a Next.js server component) and with the public key in a Vite app; where the token and the public key
+  are in the Pobo admin (Integrations → Keys and tokens, Integrations → Headless). No code changes.
+
 ## 0.3.0
 
 ### Minor Changes

@@ -5,8 +5,8 @@ from its JSON tree. Used by [`@pobo/vue`](https://www.npmjs.com/package/@pobo/vu
 [`@pobo/react`](https://www.npmjs.com/package/@pobo/react); you only need it directly to build a
 renderer for another framework.
 
-> **Preview.** The content tree endpoint of the Pobo API (`GET /api/v3/content-tree/{entity}/{id}`) is not deployed
-> yet, so there is no production data to render. The tree shape may change until 1.0.
+> The content tree endpoint of the Pobo API (`GET https://api.pobo.space/api/v3/content-tree/{entity}/{id}`) is live.
+> The tree shape may still change until 1.0.
 
 ```bash
 npm install @pobo/core

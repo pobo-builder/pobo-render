@@ -4,8 +4,8 @@ Nuxt module for [Pobo Page Builder](https://www.pobo.space): renders product des
 and articles from their JSON tree with [`@pobo/vue`](https://www.npmjs.com/package/@pobo/vue), server
 side, styled exactly as in the Pobo editor.
 
-> **Preview.** The content tree endpoint of the Pobo API (`GET /api/v3/content-tree/{entity}/{id}`) is not deployed
-> yet, so there is no production data to render. The tree shape may change until 1.0.
+> The content tree endpoint of the Pobo API (`GET https://api.pobo.space/api/v3/content-tree/{entity}/{id}`) is live.
+> The tree shape may still change until 1.0.
 
 Works with Nuxt 3.13 and newer, Nuxt 4 included.
 

@@ -3,8 +3,8 @@
 Render [Pobo Page Builder](https://www.pobo.space) content in Vue and React from its JSON tree, instead of injecting
 finished HTML.
 
-> **Status: preview.** The packages are on npm; the content tree endpoint of the Pobo API (below) is not deployed
-> yet, so there is no production data to render. The tree shape may change until 1.0.
+> The content tree endpoint of the Pobo API (below) is live on `api.pobo.space`. The tree shape may still change until
+> 1.0.
 
 | Package                         | npm                                                                                     | What it does                                                    |
 |---------------------------------|-----------------------------------------------------------------------------------------|-----------------------------------------------------------------|

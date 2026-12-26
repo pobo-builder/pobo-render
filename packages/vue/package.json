@@ -1,6 +1,6 @@
 {
   "name": "@pobo/vue",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Render Pobo Page Builder content in Vue 3 from its JSON tree",
   "keywords": [
     "pobo",
@@ -51,7 +51,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@pobo/core": "0.3.1"
+    "@pobo/core": "0.3.2"
   },
   "peerDependencies": {
     "vue": "^3.4.0"

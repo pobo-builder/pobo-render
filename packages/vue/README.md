@@ -4,8 +4,8 @@ Render [Pobo Page Builder](https://www.pobo.space) content in Vue 3 from its JSO
 instead of injecting finished HTML. Widgets keep their CSS classes, so `generic.css` and the
 eshop's template CSS style them exactly as in the Pobo editor.
 
-> **Preview.** The content tree endpoint of the Pobo API (`GET /api/v3/content-tree/{entity}/{id}`) is not deployed
-> yet, so there is no production data to render. The tree shape may change until 1.0.
+> The content tree endpoint of the Pobo API (`GET https://api.pobo.space/api/v3/content-tree/{entity}/{id}`) is live.
+> The tree shape may still change until 1.0.
 
 ```bash
 npm install @pobo/vue

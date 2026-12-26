@@ -1,5 +1,14 @@
 # @pobo/nuxt
 
+## 0.3.2
+
+### Patch Changes
+
+- Documentation: the content tree endpoint is live on `api.pobo.space`; the preview notice is gone. No code changes.
+- Updated dependencies
+  - @pobo/core@0.3.2
+  - @pobo/vue@0.3.2
+
 ## 0.3.1
 
 ### Patch Changes

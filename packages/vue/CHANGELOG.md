@@ -1,5 +1,13 @@
 # @pobo/vue
 
+## 0.3.3
+
+### Patch Changes
+
+- Package: `require` gets its own types (`index.d.cts`), so a CommonJS project with TypeScript resolves the right declarations. No runtime changes.
+- Updated dependencies
+  - @pobo/core@0.3.3
+
 ## 0.3.2
 
 ### Patch Changes

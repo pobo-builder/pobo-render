@@ -1,5 +1,14 @@
 # @pobo/nuxt
 
+## 0.3.3
+
+### Patch Changes
+
+- No changes of its own; the packages are now checked with publint and attw before every release.
+- Updated dependencies
+  - @pobo/core@0.3.3
+  - @pobo/vue@0.3.3
+
 ## 0.3.2
 
 ### Patch Changes

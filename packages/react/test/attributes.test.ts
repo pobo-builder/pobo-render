@@ -19,7 +19,7 @@ describe('parseStyle', () => {
   })
 
   it('does not split inside parentheses or quotes', () => {
-    expect(parseStyle("background: url('data:image/svg+xml;utf8,<svg/>'); content: \"a;b\"")).toEqual({
+    expect(parseStyle('background: url(\'data:image/svg+xml;utf8,<svg/>\'); content: "a;b"')).toEqual({
       background: "url('data:image/svg+xml;utf8,<svg/>')",
       content: '"a;b"'
     })
@@ -40,7 +40,9 @@ describe('parseStyle', () => {
 
 describe('toReactProps', () => {
   it('renames HTML attributes React knows under another name', () => {
-    expect(toReactProps({ class: 'a', for: 'b', tabindex: '0', colspan: '2', srcset: 'x 1x', crossorigin: 'anonymous' })).toEqual({
+    expect(
+      toReactProps({ class: 'a', for: 'b', tabindex: '0', colspan: '2', srcset: 'x 1x', crossorigin: 'anonymous' })
+    ).toEqual({
       className: 'a',
       htmlFor: 'b',
       tabIndex: '0',
@@ -74,6 +76,10 @@ describe('toReactProps', () => {
   })
 
   it('matches attribute names case-insensitively', () => {
-    expect(toReactProps({ CLASS: 'a', STYLE: 'top: 0', CONTROLS: '' })).toEqual({ className: 'a', style: { top: '0' }, controls: true })
+    expect(toReactProps({ CLASS: 'a', STYLE: 'top: 0', CONTROLS: '' })).toEqual({
+      className: 'a',
+      style: { top: '0' },
+      controls: true
+    })
   })
 })

@@ -33,7 +33,9 @@ describe('PoboContent', () => {
 
   it('puts the data attributes of the eshop wrapper on the root and keeps its id and language', () => {
     const { content } = loadFixture('page')
-    const wrapper = mount(PoboContent, { props: { content: { ...content, root: { attrs: { ...content.root?.attrs, id: 'x', onclick: 'alert(1)' } } } } })
+    const wrapper = mount(PoboContent, {
+      props: { content: { ...content, root: { attrs: { ...content.root?.attrs, id: 'x', onclick: 'alert(1)' } } } }
+    })
 
     expect(wrapper.attributes()).toEqual({
       'data-pobo-content': 'product',
@@ -85,7 +87,14 @@ describe('PoboContent', () => {
   })
 
   it('leaves no comment placeholders where nodes were skipped', () => {
-    const wrapper = mount(PoboContent, { props: { content: withNodes([{ tag: 'script', text: 'x' }, { tag: 'p', text: 'a' }]) } })
+    const wrapper = mount(PoboContent, {
+      props: {
+        content: withNodes([
+          { tag: 'script', text: 'x' },
+          { tag: 'p', text: 'a' }
+        ])
+      }
+    })
 
     expect(wrapper.html()).not.toContain('<!--')
   })

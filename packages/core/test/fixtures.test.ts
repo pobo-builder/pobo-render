@@ -54,7 +54,10 @@ describe('fixtures', () => {
       const urls: string[] = [...urlsIn(JSON.stringify(content)), ...urlsIn(html)]
 
       for (const url of urls) {
-        expect(ALLOWED_URL_PREFIXES.some((prefix: string) => url.startsWith(prefix)), url).toBe(true)
+        expect(
+          ALLOWED_URL_PREFIXES.some((prefix: string) => url.startsWith(prefix)),
+          url
+        ).toBe(true)
       }
     })
   })

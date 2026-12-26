@@ -35,7 +35,8 @@ const click = (element: Element | null): MouseEvent => {
   return event
 }
 
-const visibility = (element: Element | null | undefined): string | undefined => (element as HTMLElement | null | undefined)?.style.visibility
+const visibility = (element: Element | null | undefined): string | undefined =>
+  (element as HTMLElement | null | undefined)?.style.visibility
 
 afterEach(() => {
   for (const { container, root } of mounted.splice(0)) {
@@ -49,14 +50,20 @@ afterEach(() => {
 describe('product cards', () => {
   it('shows the app data on top of the Pobo snapshot', () => {
     const content = contentWith([{ tag: 'product', products: [productCard(1)] }])
-    const markup = renderToStaticMarkup(<PoboContent content={content} products={{ '1': { price: '$7.00', priceBefore: '$10.00' } }} />)
+    const markup = renderToStaticMarkup(
+      <PoboContent content={content} products={{ '1': { price: '$7.00', priceBefore: '$10.00' } }} />
+    )
 
-    expect(markup).toContain('<span class="pb-product-price">$7.00</span><span class="pb-product-price-before">$10.00</span>')
+    expect(markup).toContain(
+      '<span class="pb-product-price">$7.00</span><span class="pb-product-price-before">$10.00</span>'
+    )
   })
 
   it('turns a host product into a card once the app supplies it', () => {
     const content = contentWith([{ tag: 'product', externalIds: ['H-1', 'H-2'] }])
-    const container = render(<PoboContent content={content} products={{ 'H-1': { name: 'Host mug', url: 'https://example.com/h1' } }} />)
+    const container = render(
+      <PoboContent content={content} products={{ 'H-1': { name: 'Host mug', url: 'https://example.com/h1' } }} />
+    )
 
     expect(container.querySelector('[data-pobo-product-id="H-1"] .pb-product-name')?.textContent).toBe('Host mug')
     expect(container.querySelector('[data-pobo-external-id="H-2"]')?.className).toContain('pb-product-item--pending')
@@ -71,12 +78,16 @@ describe('product cards', () => {
   it('links the cart button to the product when there is no cart address', () => {
     const content = contentWith([{ tag: 'product', products: [productCardWithout(1, 'cartHref')] }])
 
-    expect(renderToStaticMarkup(<PoboContent content={content} />)).toContain('class="pb-product-cart" href="https://example.com/product/1"')
+    expect(renderToStaticMarkup(<PoboContent content={content} />)).toContain(
+      'class="pb-product-cart" href="https://example.com/product/1"'
+    )
   })
 
   it('hands an available product to the app cart instead of following the link', () => {
     const onAddToCart = vi.fn()
-    const container = render(<PoboContent content={contentWith([{ tag: 'product', products: [productCard(1)] }])} onAddToCart={onAddToCart} />)
+    const container = render(
+      <PoboContent content={contentWith([{ tag: 'product', products: [productCard(1)] }])} onAddToCart={onAddToCart} />
+    )
 
     const event = click(container.querySelector('.pb-product-cart'))
 
@@ -89,7 +100,12 @@ describe('product cards', () => {
     ['with variants', { hasVariants: true }]
   ])('follows the link for a product %s', (_name: string, extra: Partial<PoboProductCard>) => {
     const onAddToCart = vi.fn()
-    const container = render(<PoboContent content={contentWith([{ tag: 'product', products: [productCard(1, extra)] }])} onAddToCart={onAddToCart} />)
+    const container = render(
+      <PoboContent
+        content={contentWith([{ tag: 'product', products: [productCard(1, extra)] }])}
+        onAddToCart={onAddToCart}
+      />
+    )
 
     const event = click(container.querySelector('.pb-product-cart'))
 
@@ -122,12 +138,16 @@ describe('product cards', () => {
   })
 
   it('exports collectProductIds for loading the app data', () => {
-    expect(collectProductIds(contentWith([{ tag: 'product', products: [productCard(5)] }]))).toEqual({ ids: ['5'], externalIds: [] })
+    expect(collectProductIds(contentWith([{ tag: 'product', products: [productCard(5)] }]))).toEqual({
+      ids: ['5'],
+      externalIds: []
+    })
   })
 })
 
 describe('carousel', () => {
-  const renderCarousel = (count: number, lang: string = 'en'): HTMLElement => render(<PoboContent content={contentWith(carouselNodes(count), lang)} />)
+  const renderCarousel = (count: number, lang: string = 'en'): HTMLElement =>
+    render(<PoboContent content={contentWith(carouselNodes(count), lang)} />)
 
   const scroll = (inner: HTMLElement): void => {
     act(() => {
@@ -193,10 +213,13 @@ describe('carousel', () => {
   it('watches size changes where ResizeObserver exists and works without it', () => {
     const observe = vi.fn()
     const disconnect = vi.fn()
-    vi.stubGlobal('ResizeObserver', class {
-      observe = observe
-      disconnect = disconnect
-    })
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe = observe
+        disconnect = disconnect
+      }
+    )
     renderCarousel(4)
     const entry = mounted.pop() as Mounted
     act(() => entry.root.unmount())

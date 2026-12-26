@@ -16,7 +16,9 @@ afterEach(() => {
 describe('product cards', () => {
   it('shows the app data on top of the Pobo snapshot', () => {
     const content = contentWith([{ tag: 'product', products: [productCard(1)] }])
-    const wrapper = mount(PoboContent, { props: { content, products: { '1': { price: '$7.00', priceBefore: '$10.00' } } } })
+    const wrapper = mount(PoboContent, {
+      props: { content, products: { '1': { price: '$7.00', priceBefore: '$10.00' } } }
+    })
 
     expect(wrapper.find('.pb-product-price').text()).toBe('$7.00')
     expect(wrapper.find('.pb-product-price-before').text()).toBe('$10.00')
@@ -24,7 +26,9 @@ describe('product cards', () => {
 
   it('turns a host product into a card once the app supplies it', () => {
     const content = contentWith([{ tag: 'product', externalIds: ['H-1', 'H-2'] }])
-    const wrapper = mount(PoboContent, { props: { content, products: { 'H-1': { name: 'Host mug', url: 'https://example.com/h1' } } } })
+    const wrapper = mount(PoboContent, {
+      props: { content, products: { 'H-1': { name: 'Host mug', url: 'https://example.com/h1' } } }
+    })
 
     expect(wrapper.find('[data-pobo-product-id="H-1"] .pb-product-name').text()).toBe('Host mug')
     expect(wrapper.find('[data-pobo-external-id="H-2"]').classes()).toContain('pb-product-item--pending')
@@ -39,7 +43,9 @@ describe('product cards', () => {
   it('links the cart button to the product when there is no cart address', () => {
     const content = contentWith([{ tag: 'product', products: [productCardWithout(1, 'cartHref')] }])
 
-    expect(mount(PoboContent, { props: { content } }).find('.pb-product-cart').attributes('href')).toBe('https://example.com/product/1')
+    expect(mount(PoboContent, { props: { content } }).find('.pb-product-cart').attributes('href')).toBe(
+      'https://example.com/product/1'
+    )
   })
 
   it('hands an available product to the app cart instead of following the link', async () => {
@@ -81,7 +87,7 @@ describe('product cards', () => {
   it('accepts the cart listener as @add-to-cart', () => {
     const onAddToCart = vi.fn()
     const content = contentWith([{ tag: 'product', products: [productCard(1)] }])
-    const Parent = defineComponent({ render: () => h(PoboContent, { content, 'onAddToCart': onAddToCart }) })
+    const Parent = defineComponent({ render: () => h(PoboContent, { content, onAddToCart: onAddToCart }) })
 
     mount(Parent).find('.pb-product-cart').trigger('click')
 
@@ -95,7 +101,8 @@ describe('product cards', () => {
         product: { type: Object as PropType<PoboProductCard>, required: true },
         addToCart: { type: Function as PropType<(product: PoboProductCard) => void>, default: undefined }
       },
-      setup: (props) => () => h('button', { class: 'my-card', onClick: () => props.addToCart?.(props.product) }, props.product.name)
+      setup: (props) => () =>
+        h('button', { class: 'my-card', onClick: () => props.addToCart?.(props.product) }, props.product.name)
     })
     const content = contentWith([{ tag: 'product', products: [productCard(1)], externalIds: ['H-9'] }])
     const wrapper = mount(PoboContent, { props: { content, productCard: Card, onAddToCart } })
@@ -109,7 +116,10 @@ describe('product cards', () => {
   })
 
   it('exports collectProductIds for loading the app data', () => {
-    expect(collectProductIds(contentWith([{ tag: 'product', products: [productCard(5)] }]))).toEqual({ ids: ['5'], externalIds: [] })
+    expect(collectProductIds(contentWith([{ tag: 'product', products: [productCard(5)] }]))).toEqual({
+      ids: ['5'],
+      externalIds: []
+    })
   })
 })
 
@@ -178,10 +188,13 @@ describe('carousel', () => {
   it('watches size changes where ResizeObserver exists and works without it', async () => {
     const observe = vi.fn()
     const disconnect = vi.fn()
-    vi.stubGlobal('ResizeObserver', class {
-      observe = observe
-      disconnect = disconnect
-    })
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe = observe
+        disconnect = disconnect
+      }
+    )
     const observed = mountCarousel(4)
     observed.unmount()
 
@@ -197,7 +210,9 @@ describe('carousel', () => {
   })
 
   it('renders a carousel node without children', () => {
-    const wrapper = mount(PoboContent, { props: { content: contentWith([{ tag: 'div', class: 'pb-carousel-container' }]) } })
+    const wrapper = mount(PoboContent, {
+      props: { content: contentWith([{ tag: 'div', class: 'pb-carousel-container' }]) }
+    })
 
     expect(wrapper.findAll('.pb-carousel-container > div')).toHaveLength(2)
     wrapper.unmount()

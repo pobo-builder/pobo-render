@@ -35,10 +35,7 @@ export default defineNuxtModule<ModuleOptions>({
     })
 
     if (options.genericCss) {
-      nuxt.options.app.head.link = [
-        ...(nuxt.options.app.head.link ?? []),
-        { rel: 'stylesheet', href: GENERIC_CSS_URL }
-      ]
+      nuxt.options.app.head.link = [...(nuxt.options.app.head.link ?? []), { rel: 'stylesheet', href: GENERIC_CSS_URL }]
     }
   }
 })

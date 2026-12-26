@@ -18,7 +18,8 @@ type FakeNuxt = { options: { app: { head: { link?: Record<string, string>[] } } 
 
 const fakeNuxt = (): FakeNuxt => ({ options: { app: { head: { link: [{ rel: 'icon', href: '/favicon.ico' }] } } } })
 
-const load = async (): Promise<ModuleDefinition> => (await import('../src/module')).default as unknown as ModuleDefinition
+const load = async (): Promise<ModuleDefinition> =>
+  (await import('../src/module')).default as unknown as ModuleDefinition
 
 describe('Nuxt module', () => {
   beforeEach(() => {
@@ -60,7 +61,9 @@ describe('Nuxt module', () => {
 
     module.setup(module.defaults, nuxt)
 
-    expect(nuxt.options.app.head.link).toEqual([{ rel: 'stylesheet', href: 'https://image.pobo.space/assets/generic.css' }])
+    expect(nuxt.options.app.head.link).toEqual([
+      { rel: 'stylesheet', href: 'https://image.pobo.space/assets/generic.css' }
+    ])
   })
 
   it('uses the prefix and leaves the head alone without generic.css', async () => {

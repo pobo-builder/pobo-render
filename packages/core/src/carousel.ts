@@ -33,7 +33,8 @@ interface CarouselMeasure {
  */
 const cardPitch = (first: Element, cardWidth: number, inner: HTMLElement): number => {
   const second: Element | null = first.nextElementSibling
-  const measured: number = second === null ? 0 : second.getBoundingClientRect().left - first.getBoundingClientRect().left
+  const measured: number =
+    second === null ? 0 : second.getBoundingClientRect().left - first.getBoundingClientRect().left
 
   if (measured > 0) {
     return measured
@@ -76,7 +77,9 @@ export const carouselTarget = (inner: HTMLElement, direction: 1 | -1): number =>
 }
 
 /** An arrow shows only when there is somewhere to go. */
-export const carouselArrows = (inner: Pick<HTMLElement, 'scrollLeft' | 'scrollWidth' | 'clientWidth'>): { left: boolean; right: boolean } => {
+export const carouselArrows = (
+  inner: Pick<HTMLElement, 'scrollLeft' | 'scrollWidth' | 'clientWidth'>
+): { left: boolean; right: boolean } => {
   const overflows: boolean = inner.scrollWidth > inner.clientWidth
 
   return {

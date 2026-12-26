@@ -48,7 +48,10 @@ describe('collectProductIds', () => {
 
 describe('resolveProductSlots', () => {
   it('lays the app data over the Pobo snapshot', () => {
-    const slots = resolveProductSlots({ tag: 'product', products: [card(1), card(2)] }, { '1': { price: '$0.50', inStock: false } })
+    const slots = resolveProductSlots(
+      { tag: 'product', products: [card(1), card(2)] },
+      { '1': { price: '$0.50', inStock: false } }
+    )
 
     expect(slots).toEqual([
       { kind: 'card', product: card(1, { price: '$0.50', inStock: false }) },
@@ -57,7 +60,10 @@ describe('resolveProductSlots', () => {
   })
 
   it('makes a card of a host product the app supplied and keeps the rest pending', () => {
-    const slots = resolveProductSlots({ tag: 'product', externalIds: ['H-1', 'H-2'] }, { 'H-1': { name: 'Host mug', url: 'https://example.com/h1' } })
+    const slots = resolveProductSlots(
+      { tag: 'product', externalIds: ['H-1', 'H-2'] },
+      { 'H-1': { name: 'Host mug', url: 'https://example.com/h1' } }
+    )
 
     expect(slots).toEqual([
       {

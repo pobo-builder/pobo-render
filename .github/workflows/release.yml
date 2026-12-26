@@ -54,6 +54,9 @@ jobs:
 
       - run: npm test
 
+      # Refuses a tarball with broken exports or types before anything reaches npm.
+      - run: npm run check:package
+
       - name: Check the tag matches every package version
         id: version
         env:

@@ -43,7 +43,9 @@ export const renderProductCard = (product: PoboProductCard, onAddToCart?: AddToC
         h('span', { class: 'pb-product-price-before' }, product.priceBefore ?? ''),
         h(
           'span',
-          { class: product.inStock ? 'pb-product-availability' : 'pb-product-availability pb-product-availability--out' },
+          {
+            class: product.inStock ? 'pb-product-availability' : 'pb-product-availability pb-product-availability--out'
+          },
           product.availability
         )
       ]),

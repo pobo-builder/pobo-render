@@ -51,13 +51,25 @@ export const PoboCarousel = ({ tag, props, labels, children }: PoboCarouselProps
 
   return createElement(
     tag,
+    // Hands the ref to the element; nothing reads `root.current` during render.
+    // eslint-disable-next-line react-hooks/refs
     { ...props, ref: root },
     children,
     <div key="pobo-arrow-left" style={carouselArrowStyle(arrows.left)}>
-      <a className="pb-carousel-inner__trigger-left" href="#" aria-label={labels[0]} onClick={(event) => move(event, -1)} />
+      <a
+        className="pb-carousel-inner__trigger-left"
+        href="#"
+        aria-label={labels[0]}
+        onClick={(event) => move(event, -1)}
+      />
     </div>,
     <div key="pobo-arrow-right" style={carouselArrowStyle(arrows.right)}>
-      <a className="pb-carousel-inner__trigger-right" href="#" aria-label={labels[1]} onClick={(event) => move(event, 1)} />
+      <a
+        className="pb-carousel-inner__trigger-right"
+        href="#"
+        aria-label={labels[1]}
+        onClick={(event) => move(event, 1)}
+      />
     </div>
   )
 }

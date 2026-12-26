@@ -29,9 +29,26 @@ const REACT_NAMES: Readonly<Record<string, string>> = {
 }
 
 const BOOLEAN_ATTRIBUTES: ReadonlySet<string> = new Set([
-  'allowfullscreen', 'async', 'autoplay', 'checked', 'controls', 'default', 'defer', 'disabled', 'hidden',
-  'itemscope', 'loop', 'multiple', 'muted', 'novalidate', 'open', 'playsinline', 'readonly', 'required',
-  'reversed', 'selected'
+  'allowfullscreen',
+  'async',
+  'autoplay',
+  'checked',
+  'controls',
+  'default',
+  'defer',
+  'disabled',
+  'hidden',
+  'itemscope',
+  'loop',
+  'multiple',
+  'muted',
+  'novalidate',
+  'open',
+  'playsinline',
+  'readonly',
+  'required',
+  'reversed',
+  'selected'
 ])
 
 const splitDeclarations = (style: string): string[] => {

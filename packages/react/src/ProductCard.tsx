@@ -36,7 +36,11 @@ export const ProductCard = ({ product, addToCart }: ProductCardProps): ReactElem
         <div className="pb-product-meta">
           <span className="pb-product-price">{product.price}</span>
           <span className="pb-product-price-before">{product.priceBefore ?? ''}</span>
-          <span className={product.inStock ? 'pb-product-availability' : 'pb-product-availability pb-product-availability--out'}>
+          <span
+            className={
+              product.inStock ? 'pb-product-availability' : 'pb-product-availability pb-product-availability--out'
+            }
+          >
             {product.availability}
           </span>
         </div>

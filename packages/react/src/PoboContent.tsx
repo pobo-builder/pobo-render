@@ -67,7 +67,12 @@ export const PoboContent = ({
 
     if (isCarouselNode(node)) {
       return (
-        <PoboCarousel key={key} tag={node.tag} props={toReactProps(nodeAttributes(node))} labels={carouselArrowLabels(content.lang)}>
+        <PoboCarousel
+          key={key}
+          tag={node.tag}
+          props={toReactProps(nodeAttributes(node))}
+          labels={carouselArrowLabels(content.lang)}
+        >
           {renderNodes(node.children ?? [])}
         </PoboCarousel>
       )

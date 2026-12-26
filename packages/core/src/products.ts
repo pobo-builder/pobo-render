@@ -62,7 +62,9 @@ export const resolveProductSlots = (node: PoboNode, overrides: PoboProductOverri
   ...(node.externalIds ?? []).map((externalId: string): PoboProductSlot => {
     const override: Partial<PoboProductCard> | undefined = overrides[externalId]
 
-    return override === undefined ? { kind: 'pending', externalId } : { kind: 'card', product: externalCard(externalId, override) }
+    return override === undefined
+      ? { kind: 'pending', externalId }
+      : { kind: 'card', product: externalCard(externalId, override) }
   })
 ]
 

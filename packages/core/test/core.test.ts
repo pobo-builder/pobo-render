@@ -88,7 +88,10 @@ describe('nodeAttributes', () => {
 
 describe('stylesheets', () => {
   it('keeps the order and drops duplicates', () => {
-    expect(getStylesheets({ css: ['generic.css', 'design/1.css', 'generic.css'] })).toEqual(['generic.css', 'design/1.css'])
+    expect(getStylesheets({ css: ['generic.css', 'design/1.css', 'generic.css'] })).toEqual([
+      'generic.css',
+      'design/1.css'
+    ])
   })
 
   it('returns nothing for content without styles', () => {
@@ -106,13 +109,19 @@ describe('root', () => {
 
   it('keeps the data attributes of the eshop wrapper and puts the wrapper id and language last', () => {
     expect(
-      rootAttributes(content({ 'data-pobo-content': 'product', 'data-pobo-design-id': '1', id: 'other', lang: 'de' }), 'pobo-all-content')
+      rootAttributes(
+        content({ 'data-pobo-content': 'product', 'data-pobo-design-id': '1', id: 'other', lang: 'de' }),
+        'pobo-all-content'
+      )
     ).toEqual({ 'data-pobo-content': 'product', 'data-pobo-design-id': '1', id: 'pobo-all-content', lang: 'cs' })
   })
 
   it('drops anything that is not a data attribute', () => {
     expect(
-      rootAttributes(content({ onclick: 'alert(1)', style: 'display:none', class: 'x', 'data-': 'empty', 'data-Upper': 'x' }), 'pobo-all-content')
+      rootAttributes(
+        content({ onclick: 'alert(1)', style: 'display:none', class: 'x', 'data-': 'empty', 'data-Upper': 'x' }),
+        'pobo-all-content'
+      )
     ).toEqual({ id: 'pobo-all-content', lang: 'cs' })
   })
 

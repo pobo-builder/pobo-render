@@ -11,7 +11,13 @@ import {
   resolveProductSlots,
   rootAttributes
 } from '@pobo/core'
-import type { PoboContent as PoboContentData, PoboNode, PoboProductCard, PoboProductOverrides, PoboProductSlot } from '@pobo/core'
+import type {
+  PoboContent as PoboContentData,
+  PoboNode,
+  PoboProductCard,
+  PoboProductOverrides,
+  PoboProductSlot
+} from '@pobo/core'
 import { PoboCarousel } from './PoboCarousel'
 import { renderPendingCard, renderProductCard } from './ProductCard'
 import type { AddToCart } from './ProductCard'
@@ -94,7 +100,11 @@ export const PoboContent = defineComponent({
         console.warn('[pobo] Unsupported content version ' + String(props.content.version) + ', rendering it anyway')
       }
 
-      return h('div', rootAttributes(props.content, props.rootId), renderNodes(props.content.widgets.flatMap((widget) => widget.nodes)))
+      return h(
+        'div',
+        rootAttributes(props.content, props.rootId),
+        renderNodes(props.content.widgets.flatMap((widget) => widget.nodes))
+      )
     }
   }
 })

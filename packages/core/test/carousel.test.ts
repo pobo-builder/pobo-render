@@ -77,21 +77,31 @@ describe('measureCarousel', () => {
   })
 
   it('steps at least one card when a card is wider than the carousel', () => {
-    const inner = carouselElement({ clientWidth: 80, scrollWidth: 400, cards: [{ left: 0, width: 100 }, { left: 110, width: 100 }] })
+    const inner = carouselElement({
+      clientWidth: 80,
+      scrollWidth: 400,
+      cards: [
+        { left: 0, width: 100 },
+        { left: 110, width: 100 }
+      ]
+    })
 
     expect(measureCarousel(inner)).toEqual({ step: 110, pitch: 110 })
   })
 
   it('falls back to the visible width without cards or without measurable cards', () => {
     expect(measureCarousel(carouselElement({ clientWidth: 300, scrollWidth: 300 }))).toEqual({ step: 300, pitch: null })
-    expect(measureCarousel(carouselElement({ clientWidth: 300, scrollWidth: 600, cards: [{ left: 0, width: 0 }] }))).toEqual({
+    expect(
+      measureCarousel(carouselElement({ clientWidth: 300, scrollWidth: 600, cards: [{ left: 0, width: 0 }] }))
+    ).toEqual({
       step: 300,
       pitch: null
     })
   })
 
   it('reads the gap of a single card from CSS, or none', () => {
-    const single = (): HTMLElement => carouselElement({ clientWidth: 250, scrollWidth: 250, cards: [{ left: 0, width: 100 }] })
+    const single = (): HTMLElement =>
+      carouselElement({ clientWidth: 250, scrollWidth: 250, cards: [{ left: 0, width: 100 }] })
 
     vi.spyOn(window, 'getComputedStyle').mockReturnValue({ columnGap: '10px' } as CSSStyleDeclaration)
     expect(measureCarousel(single())).toEqual({ step: 220, pitch: 110 })
@@ -101,7 +111,14 @@ describe('measureCarousel', () => {
   })
 
   it('ignores a second card that does not sit to the right', () => {
-    const inner = carouselElement({ clientWidth: 250, scrollWidth: 430, cards: [{ left: 0, width: 100 }, { left: 0, width: 100 }] })
+    const inner = carouselElement({
+      clientWidth: 250,
+      scrollWidth: 430,
+      cards: [
+        { left: 0, width: 100 },
+        { left: 0, width: 100 }
+      ]
+    })
     vi.spyOn(window, 'getComputedStyle').mockReturnValue({ columnGap: '20px' } as CSSStyleDeclaration)
 
     expect(measureCarousel(inner).pitch).toBe(120)
@@ -131,7 +148,15 @@ describe('carouselTarget', () => {
   })
 
   it('moves one card when a card is wider than the carousel', () => {
-    const inner = carouselElement({ clientWidth: 100, scrollWidth: 1000, scrollLeft: 100, cards: [{ left: 0, width: 300 }, { left: 400, width: 300 }] })
+    const inner = carouselElement({
+      clientWidth: 100,
+      scrollWidth: 1000,
+      scrollLeft: 100,
+      cards: [
+        { left: 0, width: 300 },
+        { left: 400, width: 300 }
+      ]
+    })
 
     expect(carouselTarget(inner, 1)).toBe(400)
     expect(carouselTarget(inner, -1)).toBe(0)
@@ -150,12 +175,19 @@ describe('carouselArrows', () => {
   it('shows only the way that is left', () => {
     expect(carouselArrows({ scrollLeft: 0, scrollWidth: 600, clientWidth: 300 })).toEqual({ left: false, right: true })
     expect(carouselArrows({ scrollLeft: 150, scrollWidth: 600, clientWidth: 300 })).toEqual({ left: true, right: true })
-    expect(carouselArrows({ scrollLeft: 300, scrollWidth: 600, clientWidth: 300 })).toEqual({ left: true, right: false })
+    expect(carouselArrows({ scrollLeft: 300, scrollWidth: 600, clientWidth: 300 })).toEqual({
+      left: true,
+      right: false
+    })
   })
 
   it('counts the last pixels before an edge as the edge', () => {
-    expect(carouselArrows({ scrollLeft: CAROUSEL_EDGE_TOLERANCE - 1, scrollWidth: 600, clientWidth: 300 }).left).toBe(false)
-    expect(carouselArrows({ scrollLeft: 300 - CAROUSEL_EDGE_TOLERANCE + 1, scrollWidth: 600, clientWidth: 300 }).right).toBe(false)
+    expect(carouselArrows({ scrollLeft: CAROUSEL_EDGE_TOLERANCE - 1, scrollWidth: 600, clientWidth: 300 }).left).toBe(
+      false
+    )
+    expect(
+      carouselArrows({ scrollLeft: 300 - CAROUSEL_EDGE_TOLERANCE + 1, scrollWidth: 600, clientWidth: 300 }).right
+    ).toBe(false)
   })
 
   it('styles a hidden arrow so it keeps its place', () => {

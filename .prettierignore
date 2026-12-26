@@ -1,0 +1,7 @@
+node_modules
+dist
+coverage
+fixtures
+.changeset
+package-lock.json
+*.md
